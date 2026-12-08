@@ -1,0 +1,21 @@
+# epubify
+
+A collection of books written as Markdown and built into EPUBs.
+
+## Code map
+
+- `books/<slug>/` — one book: `book.toml` settings and `chapters/*.md`.
+- `bin/build` — builds a book into `dist/` and copies it to the
+  e-reader folder.
+- `lib/book.py` — reads `book.toml`.
+- `lib/examples.py` — runs code blocks and inserts their output.
+- `lib/runners/` — one runner per tool, such as `clickhouse.py`.
+- `lib/epub.py` — calls pandoc.
+- `styles/kindle.css` — the stylesheet for every book.
+- `.agents/skills/make-epub/` — how to write a book the way the user
+  likes. Linked from `.claude/skills/`.
+
+## Check
+
+`bin/build <slug> --check` runs every example in a book without
+building it. Run it for each book you change.

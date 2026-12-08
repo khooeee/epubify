@@ -1,0 +1,82 @@
+---
+name: make-epub
+description: >-
+  Writes or revises a book in this repo and builds it into an EPUB for the
+  user's e-reader. Use when the user asks for an EPUB, an ebook, or a book to
+  learn a topic, or asks to change one of the books in books/.
+---
+
+# Make EPUB
+
+Write a book as Markdown chapters in `books/<slug>/`, then build it with
+`bin/build <slug>`. The build runs every code example, inserts the real
+output, makes the EPUB, and copies it to the output folder.
+
+## Settings
+
+Edit these to change every book.
+
+| Setting | Value |
+|---|---|
+| Output folder | `~/Downloads/kindle` |
+| File name | `<Title> v<version>.epub` |
+| Chapter length | 1,500–2,500 words |
+| Code line width | 64 characters at most |
+| Chapter ending | Summary bullets, then 3–5 exercises |
+| Exercise answers | One appendix at the end of the book |
+
+## Preferences
+
+The user's taste in books. When they say how they want books, add it here.
+
+- Teach by doing: one running example that grows through the book.
+- Lead each section with the idea, then show it in code.
+- Short sentences and plain words. No filler.
+- Every runnable example is tested. Never hand-write output.
+- Say which version of the tool the book was tested against.
+
+## New book
+
+1. Pick a short slug, such as `learn-clickhouse`. Make
+   `books/<slug>/book.toml`:
+
+   ```toml
+   [book]
+   title = "Learn ClickHouse"
+   subtitle = "From first query to production"
+   author = "Chris Khoo"
+   version = 1
+   runner = "clickhouse"   # or "" if examples can't run
+   description = "One sentence for the e-reader's library."
+   ```
+
+2. Outline the chapters before writing. Name files so they sort in
+   reading order in `books/<slug>/chapters/`: `00-preface.md`,
+   `01-...md`, then appendices as `90-...md`. Each file starts with one
+   `#` heading. Mark the preface and appendices `{.unnumbered}`.
+3. Check facts that change between versions against current docs
+   before writing them. Prefer stable concepts over version trivia.
+4. Write each chapter. Keep it to one idea, with the settings above.
+5. Build and fix every failing example. Then report the EPUB's path.
+
+## Code examples
+
+A fenced block in the runner's language runs in chapter order against
+one shared state, so later chapters can use earlier tables. Fence
+classes change that:
+
+- ` ```{.sql .norun} ` shows code that needs a cluster, cloud, or
+  network.
+- ` ```{.sql .quiet} ` runs setup without showing its output.
+- ` ```{.sql .error} ` must fail; the book shows the error message.
+
+Other languages, such as `bash` or `toml`, never run. Keep results
+short: limit rows and columns so they fit a small screen.
+
+A topic with no runner gets one in `lib/runners/<name>.py`. It needs
+`LANGUAGE`, `reset(path)`, and `run(code)` returning `(ok, text)`.
+
+## Revising a book
+
+Edit the chapters, bump `version` in `book.toml`, and rebuild. The old
+file stays in the output folder; tell the user the new file name.
