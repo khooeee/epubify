@@ -1,0 +1,7 @@
+[book]
+title = "Learn ClickHouse"
+subtitle = "From first query to production"
+author = "Chris Khoo"
+version = 1
+runner = "clickhouse"
+description = "A hands-on guide to ClickHouse, with every example tested on ClickHouse 26.11."

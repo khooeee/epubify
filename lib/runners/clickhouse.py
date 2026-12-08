@@ -27,7 +27,9 @@ def run(sql):
     """Return (ok, text) where text is the result or the error."""
     args = [BINARY, "local", "--path", str(_state), *PRETTY]
     # --output-format overrides a query's own FORMAT clause.
-    if not re.search(r"\bFORMAT \w+;?\s*$", sql, re.M):
+    if re.search(r"^\s*EXPLAIN\b", sql, re.I):
+        args.append("--output-format=TSVRaw")
+    elif not re.search(r"\bFORMAT \w+;?\s*$", sql, re.M):
         args.append("--output-format=PrettySpaceNoEscapes")
     p = subprocess.run(args, input=sql, capture_output=True, text=True,
                        env={**os.environ, "TZ": "UTC"})
