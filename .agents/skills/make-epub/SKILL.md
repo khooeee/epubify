@@ -73,6 +73,15 @@ classes change that:
 Other languages, such as `bash` or `toml`, never run. Keep results
 short: limit rows and columns so they fit a small screen.
 
+So readers get the same output as the book:
+
+- Generate sample data deterministically, for example from hashes of
+  row numbers, never from random functions or the current time.
+- Keep the shared dataset unchanged after the setup chapter. Examples
+  that update, delete or expire data work on a copy and drop it.
+- Drop every table a chapter creates for a demo before it ends.
+- Name every result column, so headers stay short and readable.
+
 A topic with no runner gets one in `lib/runners/<name>.py`. It needs
 `LANGUAGE`, `reset(path)`, and `run(code)` returning `(ok, text)`.
 

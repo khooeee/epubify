@@ -13,6 +13,8 @@ PRETTY = [
     "--output_format_pretty_display_footer_column_names=0",
     "--output_format_pretty_max_value_width=60",
 ]
+# E-reader fonts often lack these glyphs.
+ASCII = str.maketrans({"│": "|", "├": "|", "└": "`", "─": "-"})
 _state = None
 
 
@@ -34,7 +36,8 @@ def run(sql):
     p = subprocess.run(args, input=sql, capture_output=True, text=True,
                        env={**os.environ, "TZ": "UTC"})
     if p.returncode == 0:
-        return True, p.stdout.rstrip("\n")
+        out = p.stdout.rstrip("\n").replace("ᴺᵁᴸᴸ", "NULL")
+        return True, out.translate(ASCII)
     return False, _error_line(p.stderr)
 
 
