@@ -18,7 +18,7 @@ The `make-epub` skill writes the book. To rebuild one yourself:
 bin/build learn-clickhouse
 ```
 
-The EPUB lands in `dist/` and is copied to `~/Downloads/kindle`.
+The EPUB lands in `dist/`.
 
 ## Books
 

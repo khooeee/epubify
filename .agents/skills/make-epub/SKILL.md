@@ -10,7 +10,7 @@ description: >-
 
 Write a book as Markdown chapters in `books/<slug>/`, then build it with
 `bin/build <slug>`. The build runs every code example, inserts the real
-output, makes the EPUB, and copies it to the output folder.
+output, and makes the EPUB in the output folder.
 
 ## Settings
 
@@ -18,7 +18,7 @@ Edit these to change every book.
 
 | Setting | Value |
 |---|---|
-| Output folder | `~/Downloads/kindle` |
+| Output folder | `dist/` |
 | File name | `<Title> v<version>.epub` |
 | Chapter length | 1,500–2,500 words |
 | Code line width | 64 characters at most |
