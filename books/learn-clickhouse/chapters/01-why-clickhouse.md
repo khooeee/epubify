@@ -39,7 +39,8 @@ will guide almost every design decision in this book.
 A row store keeps all of a row's values together on disk:
 
 ```text
-[1, 2026-01-01, US, desktop, 120] [2, 2026-01-01, DE, mobile, 80] ...
+[1, 2026-01-01, US, desktop, 120]
+[2, 2026-01-01, DE, mobile, 80] ...
 ```
 
 A column store keeps each column's values together:

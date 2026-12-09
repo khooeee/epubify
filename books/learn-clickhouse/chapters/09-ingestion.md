@@ -21,7 +21,8 @@ ClickHouse protects itself with table settings:
 ```sql
 SELECT name, value
 FROM system.merge_tree_settings
-WHERE name IN ('parts_to_delay_insert', 'parts_to_throw_insert');
+WHERE name IN ('parts_to_delay_insert',
+    'parts_to_throw_insert');
 ```
 
 Once a partition has more than `parts_to_delay_insert` active parts,
@@ -97,7 +98,7 @@ ORDER BY ts;
 ```sql
 INSERT INTO shop.app_logs FORMAT JSONEachRow
 {"ts": "2026-04-01 10:00:00", "level": "info", "msg": "started"}
-{"ts": "2026-04-01 10:00:05", "level": "error", "msg": "disk full"}
+{"ts":"2026-04-01 10:00:05","level":"error","msg":"disk full"}
 ```
 
 ```sql
