@@ -11,6 +11,7 @@ sys.path.insert(0, str(ROOT / "lib"))
 from book import Book  # noqa: E402
 from epub import make_epub  # noqa: E402
 from examples import render_examples  # noqa: E402
+from lint import lint  # noqa: E402
 
 KINDLE = pathlib.Path.home() / "Downloads" / "kindle"
 
@@ -22,9 +23,16 @@ def main():
                         help="run the examples without building")
     parser.add_argument("--no-copy", action="store_true",
                         help=f"don't copy the EPUB to {KINDLE}")
+    parser.add_argument("--no-lint", action="store_true",
+                        help="skip the style check")
     args = parser.parse_args()
 
     book = Book.load(ROOT / "books" / args.slug)
+    if not args.no_lint:
+        problems = lint(book)
+        if problems:
+            print("\n".join(problems))
+            sys.exit(f"{len(problems)} style problems")
     cache = ROOT / ".cache" / args.slug
     shutil.rmtree(cache, ignore_errors=True)
     chapters = render_examples(book, cache)

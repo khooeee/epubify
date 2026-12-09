@@ -1,0 +1,144 @@
+"""Focused checks for lib/lint.py. Run from the repo root:
+
+    python3 -m unittest
+"""
+import pathlib
+import sys
+import tempfile
+import unittest
+
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent / "lib"))
+
+from book import Book  # noqa: E402
+from lint import lint  # noqa: E402
+
+TOML = '[book]\ntitle = "T"\nversion = 1\nauthor = "A"\n'
+PREFACE = "# Preface {.unnumbered}\n\nHello.\n"
+ANSWERS = "# Answers {.unnumbered}\n\n1. yes\n"
+
+# Fixed words outside {body}: 14 (headings, bullets, exercise numbers).
+CHAPTER = """# Title
+
+## Body
+
+{body}
+
+## Summary
+
+- one thing
+- another thing
+
+## Exercises
+
+1. first
+2. second
+3. third
+"""
+
+
+def chapter(body_words=1486):
+    return CHAPTER.format(body="word " * body_words)
+
+
+class LintTest(unittest.TestCase):
+    def check(self, files):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        root = pathlib.Path(tmp.name)
+        (root / "book.toml").write_text(TOML)
+        chapters = root / "chapters"
+        chapters.mkdir()
+        for name, text in files.items():
+            (chapters / name).write_text(text)
+        return lint(Book.load(root))
+
+    def book(self, chapter_text):
+        return self.check({
+            "00-preface.md": PREFACE,
+            "01-one.md": chapter_text,
+            "90-answers.md": ANSWERS,
+        })
+
+    def test_clean(self):
+        self.assertEqual(self.book(chapter()), [])
+
+    def test_word_boundaries(self):
+        self.assertEqual(self.book(chapter(586)), [])  # 600
+        self.assertEqual(self.book(chapter(2486)), [])  # 2500
+        self.assertEqual(len(self.book(chapter(585))), 1)  # 599
+        self.assertEqual(len(self.book(chapter(2487))), 1)  # 2501
+
+    def test_code_ignored_for_words_but_checked_for_width(self):
+        text = chapter(1486) + "\n```sql\n" + "x" * 64 + "\n" + "y" * 65 + "\n```\n"
+        problems = self.book(text)
+        self.assertEqual(len(problems), 1)
+        self.assertIn("65 chars", problems[0])
+
+    def test_ending(self):
+        no_summary = chapter().replace("## Summary", "## Recap")
+        self.assertIn("Summary", self.book(no_summary)[0])
+        no_bullets = chapter().replace("- one thing\n- another thing",
+                                              "Some plain prose here.")
+        self.assertIn("bullet", self.book(no_bullets)[0])
+        two = chapter(1488).replace("3. third\n", "")
+        self.assertIn("found 2", self.book(two)[0])
+        six = chapter().replace("3. third", "3. third\n4. fourth\n5. fifth\n6. sixth")
+        self.assertIn("found 6", self.book(six)[0])
+
+    def test_names(self):
+        bad = self.check({
+            "00-preface.md": PREFACE,
+            "1-one.md": chapter(),
+            "90-answers.md": ANSWERS,
+        })
+        self.assertEqual(len(bad), 1)
+        self.assertIn("NN-slug", bad[0])
+        dup = self.check({
+            "00-preface.md": PREFACE,
+            "01-one.md": chapter(),
+            "01-two.md": chapter(),
+            "90-answers.md": ANSWERS,
+        })
+        self.assertEqual(len(dup), 1)
+        self.assertIn("prefix 01", dup[0])
+
+    def test_answers_appendix(self):
+        none = self.check({
+            "00-preface.md": PREFACE,
+            "01-one.md": chapter(),
+        })
+        self.assertIn("found 0", none[0])
+        two = self.check({
+            "00-preface.md": PREFACE,
+            "01-one.md": chapter(),
+            "90-answers.md": ANSWERS,
+            "91-more-answers.md": ANSWERS,
+        })
+        self.assertIn("found 2", two[0])
+
+    def test_headings(self):
+        no_heading = self.book("No heading here.\n")
+        self.assertIn("start with", no_heading[0])
+        twice = self.book(chapter() + "\n# Again\n")
+        self.assertIn("only one", twice[0])
+        preface = self.check({
+            "00-preface.md": "# Preface\n\nHello.\n",
+            "01-one.md": chapter(),
+            "90-answers.md": ANSWERS,
+        })
+        self.assertIn("unnumbered", preface[0])
+        numbered = self.book(chapter().replace("# Title", "# Title {.unnumbered}"))
+        self.assertIn("unnumbered", numbered[0])
+
+    def test_json_data_lines_exempt_from_width(self):
+        text = chapter() + '\n```sql\n{"a": "' + "x" * 100 + '"}\n```\n'
+        self.assertEqual(self.book(text), [])
+
+    def test_unterminated_fence(self):
+        text = chapter() + "\n```sql\nSELECT 1\n"
+        problems = self.book(text)
+        self.assertIn("never closes", problems[0])
+
+
+if __name__ == "__main__":
+    unittest.main()
