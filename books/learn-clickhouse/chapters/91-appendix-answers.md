@@ -174,8 +174,8 @@ LAYOUT(FLAT())
 LIFETIME(MIN 300 MAX 600);
 
 SELECT
-    multiIf(age < 30, '18-29', age < 45,
-        '30-44', '45+') AS band,
+    multiIf(age < 30, '18-29',
+            age < 45, '30-44', '45+') AS band,
     round(avg(revenue), 2) AS avg_revenue
 FROM
 (

@@ -84,6 +84,8 @@ class LintTest(unittest.TestCase):
         self.assertIn("found 2", self.book(two)[0])
         six = chapter().replace("3. third", "3. third\n4. fourth\n5. fifth\n6. sixth")
         self.assertIn("found 6", self.book(six)[0])
+        nested = chapter(1484).replace("3. third", "3. third\n   - hint a\n   - hint b")
+        self.assertEqual(self.book(nested), [])
 
     def test_names(self):
         bad = self.check({
@@ -115,6 +117,12 @@ class LintTest(unittest.TestCase):
             "91-more-answers.md": ANSWERS,
         })
         self.assertIn("found 2", two[0])
+        not_appendix = self.check({
+            "00-preface.md": PREFACE,
+            "01-one.md": chapter(),
+            "02-answers.md": chapter(),
+        })
+        self.assertIn("found 0", not_appendix[0])
 
     def test_headings(self):
         no_heading = self.book("No heading here.\n")
@@ -133,6 +141,8 @@ class LintTest(unittest.TestCase):
     def test_json_data_lines_exempt_from_width(self):
         text = chapter() + '\n```sql\n{"a": "' + "x" * 100 + '"}\n```\n'
         self.assertEqual(self.book(text), [])
+        not_json = chapter() + "\n```js\n{ a: '" + "x" * 100 + "' }\n```\n"
+        self.assertIn("chars", self.book(not_json)[0])
 
     def test_unterminated_fence(self):
         text = chapter() + "\n```sql\nSELECT 1\n"

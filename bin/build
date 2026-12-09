@@ -32,7 +32,7 @@ def main():
         problems = lint(book)
         if problems:
             print("\n".join(problems))
-            sys.exit(f"{len(problems)} style problems")
+            sys.exit(f"style problems: {len(problems)}")
     cache = ROOT / ".cache" / args.slug
     shutil.rmtree(cache, ignore_errors=True)
     chapters = render_examples(book, cache)

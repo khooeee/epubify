@@ -98,7 +98,7 @@ ORDER BY ts;
 ```sql
 INSERT INTO shop.app_logs FORMAT JSONEachRow
 {"ts": "2026-04-01 10:00:00", "level": "info", "msg": "started"}
-{"ts":"2026-04-01 10:00:05","level":"error","msg":"disk full"}
+{"ts": "2026-04-01 10:00:05", "level": "error", "msg": "disk full"}
 ```
 
 ```sql

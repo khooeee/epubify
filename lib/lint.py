@@ -4,6 +4,7 @@ File names and order, headings, chapter length, code width, chapter
 endings, and the answers appendix. Taste rules (one running example,
 idea before code, plain words) stay human-only.
 """
+import json
 import re
 
 # Floor fits the shipped ClickHouse chapters (shortest: 678 words).
@@ -11,10 +12,10 @@ MIN_WORDS = 600
 MAX_WORDS = 2500
 MAX_CODE_WIDTH = 64
 
-NAME = re.compile(r"^(\d{2,})-[a-z0-9-]+\.md$")
+NAME = re.compile(r"^(\d{2})-[a-z0-9-]+\.md$")
 WORD = re.compile(r"\w[\w'-]*")
 BULLET = re.compile(r"\s*[-*]\s+\S")
-ITEM = re.compile(r"\s*(?:[-*]|\d+[.)])\s+\S")
+ITEM = re.compile(r"(?:[-*]|\d+[.)])\s+\S")  # top level only
 
 
 def lint(book):
@@ -30,7 +31,8 @@ def lint(book):
         names = prefixes[prefix]
         if len(names) > 1:
             out.append(f"book: prefix {prefix} used by {', '.join(names)}")
-    answers = [c for c in book.chapters if "answer" in c.name.lower()]
+    answers = [c for c in book.chapters
+               if "answer" in c.name and _number(c.name) >= 90]
     if len(answers) != 1:
         out.append(f"book: want one *answers* appendix, found {len(answers)}")
     return out
@@ -40,7 +42,7 @@ def _lint_file(path):
     match = NAME.match(path.name)
     if not match:
         return [f"{path.name}:1: name it NN-slug.md so chapters sort in order"]
-    number = int(match.group(1))
+    number = _number(path.name)
     kind = "preface" if number == 0 else "appendix" if number >= 90 else "chapter"
     prose, code, opener = _split(path.read_text().splitlines())
     out = []
@@ -52,6 +54,11 @@ def _lint_file(path):
         out.extend(_lint_ending(path.name, prose))
     out.extend(_lint_width(path.name, code))
     return out
+
+
+def _number(name):
+    match = NAME.match(name)
+    return int(match.group(1)) if match else -1
 
 
 def _split(lines):
@@ -111,10 +118,18 @@ def _lint_ending(name, prose):
 
 
 def _lint_width(name, code):
-    # { lines are single-line data (JSONEachRow), which can't wrap.
     out = []
     for n, line in code:
-        if line.lstrip().startswith("{") or len(line) <= MAX_CODE_WIDTH:
+        if len(line) <= MAX_CODE_WIDTH or _is_json(line):
             continue
         out.append(f"{name}:{n}: code line is {len(line)} chars, max {MAX_CODE_WIDTH}")
     return out
+
+
+def _is_json(line):
+    """Single-line JSON data (JSONEachRow) can't wrap, so width is exempt."""
+    try:
+        json.loads(line)
+    except ValueError:
+        return False
+    return True
