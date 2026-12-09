@@ -1,0 +1,7 @@
+[book]
+title = "Learn Harbor"
+subtitle = "Evaluate AI agents in sandboxes, from first task to your own benchmark"
+author = "Chris Khoo"
+version = 1
+runner = "harbor"
+description = "A bedtime guide to Harbor, the framework for testing AI agents on tasks in sandboxes, with every example tested on Harbor 0.28.0."
