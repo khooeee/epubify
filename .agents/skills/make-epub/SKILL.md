@@ -34,7 +34,7 @@ but only when the user asks.
 
 The user's taste in books. When they say how they want books, add it here.
 
-- Read in bed, away from a computer. Prose carries each idea; code
+- Read before bedtime, away from a computer. Prose carries each idea; code
   is a short illustration, never something to type along with.
 - One running example that grows through the book.
 - Lead each section with the idea, then show it in a few lines of
