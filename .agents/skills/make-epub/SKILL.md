@@ -15,14 +15,18 @@ folder.
 
 ## Settings
 
-Edit these to change every book.
+Edit these to change every book. A book can override the two line
+limits with `max_code_lines` and `max_output_lines` in `book.toml`,
+but only when the user asks.
 
 | Setting | Value |
 |---|---|
 | Output folder | `dist/` |
 | File name | `<Title> v<version>.epub` |
 | Chapter length | 600–2,500 words |
+| Code block length | 8 lines at most, except `.hide` blocks |
 | Code line width | 64 characters at most, except JSON data lines |
+| Output length | 10 lines at most; the build cuts longer output |
 | Chapter ending | Ends with `## Summary` bullets, then `## Exercises` (3–5 items) |
 | Exercise answers | One appendix at the end of the book |
 
@@ -30,8 +34,12 @@ Edit these to change every book.
 
 The user's taste in books. When they say how they want books, add it here.
 
-- Teach by doing: one running example that grows through the book.
-- Lead each section with the idea, then show it in code.
+- Read in bed, away from a computer. Prose carries each idea; code
+  is a short illustration, never something to type along with.
+- One running example that grows through the book.
+- Lead each section with the idea, then show it in a few lines of
+  code or output. Hide setup the reader doesn't need to see.
+- Exercises are questions to answer in your head, not code to run.
 - Short sentences and plain words. No filler.
 - Every runnable example is tested. Never hand-write output.
 - Say which version of the tool the book was tested against.
@@ -70,6 +78,8 @@ classes change that:
 - ` ```{.sql .norun} ` shows code that needs a cluster, cloud, or
   network.
 - ` ```{.sql .quiet} ` runs setup without showing its output.
+- ` ```{.sql .hide} ` runs setup without showing the code or output.
+  Use it for anything the reader doesn't need to read.
 - ` ```{.sql .error} ` must fail; the book shows the error message.
 
 Other languages, such as `bash` or `toml`, never run. Keep results

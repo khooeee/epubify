@@ -14,6 +14,8 @@ class Book:
     subtitle: str = ""
     description: str = ""
     runner: str = ""
+    max_code_lines: int = 8
+    max_output_lines: int = 10
 
     @classmethod
     def load(cls, root):
