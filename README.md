@@ -24,9 +24,12 @@ The EPUB lands in `dist/`.
 
 - **Learn ClickHouse** (`learn-clickhouse`) — from first query to
   production, tested on ClickHouse 26.11.
+- **Learn Stim** (`learn-stim`) — quantum error correction from zero,
+  tested on Stim 1.16.0.
 
 ## Requirements
 
 - Python 3.11 or later
 - [pandoc](https://pandoc.org)
-- Whatever a book's examples run on, such as `clickhouse`
+- Whatever a book's examples run on, such as `clickhouse`, or
+  [uv](https://docs.astral.sh/uv/) for Python books

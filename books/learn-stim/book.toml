@@ -1,0 +1,9 @@
+[book]
+title = "Learn Stim"
+subtitle = "Quantum error correction from zero"
+author = "Chris Khoo"
+version = 1
+runner = "python"
+python = "3.14"
+packages = ["stim==1.16.0", "pymatching==2.4.0", "sinter==1.16.0"]
+description = "A gentle guide to quantum error correction with Stim, tested on Stim 1.16.0."

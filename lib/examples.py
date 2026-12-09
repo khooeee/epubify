@@ -24,7 +24,7 @@ def render_examples(book, cache):
     runner = None
     if book.runner:
         runner = importlib.import_module(f"runners.{book.runner}")
-        runner.reset(cache / "state")
+        runner.reset(cache / "state", book)
     out = []
     for chapter in book.chapters:
         text = FENCE.sub(

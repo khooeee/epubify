@@ -9,7 +9,8 @@ A collection of books written as Markdown and built into EPUBs.
 - `lib/book.py` — reads `book.toml`.
 - `lib/lint.py` — checks the skill's style rules.
 - `lib/examples.py` — runs code blocks and inserts their output.
-- `lib/runners/` — one runner per tool, such as `clickhouse.py`.
+- `lib/runners/` — one runner per tool: `clickhouse.py`, and
+  `python.py` with its `python_worker.py` subprocess.
 - `lib/epub.py` — calls pandoc.
 - `styles/kindle.css` — the stylesheet for every book.
 - `.agents/skills/make-epub/` — how to write a book the way the user
