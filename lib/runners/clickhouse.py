@@ -13,6 +13,8 @@ PRETTY = [
     "--output_format_pretty_display_footer_column_names=0",
     "--output_format_pretty_max_value_width=60",
 ]
+# E-reader fonts often lack these glyphs.
+ASCII = str.maketrans({"│": "|", "├": "|", "└": "`", "─": "-"})
 _state = None
 
 
@@ -27,12 +29,15 @@ def run(sql):
     """Return (ok, text) where text is the result or the error."""
     args = [BINARY, "local", "--path", str(_state), *PRETTY]
     # --output-format overrides a query's own FORMAT clause.
-    if not re.search(r"\bFORMAT \w+;?\s*$", sql, re.M):
+    if re.search(r"^\s*EXPLAIN\b(?!\s+ESTIMATE)", sql, re.I):
+        args.append("--output-format=TSVRaw")
+    elif not re.search(r"\bFORMAT \w+;?\s*$", sql, re.M):
         args.append("--output-format=PrettySpaceNoEscapes")
     p = subprocess.run(args, input=sql, capture_output=True, text=True,
                        env={**os.environ, "TZ": "UTC"})
     if p.returncode == 0:
-        return True, p.stdout.rstrip("\n")
+        out = p.stdout.rstrip("\n").replace("ᴺᵁᴸᴸ", "NULL")
+        return True, out.translate(ASCII)
     return False, _error_line(p.stderr)
 
 

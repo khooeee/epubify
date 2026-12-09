@@ -20,6 +20,11 @@ bin/build learn-clickhouse
 
 The EPUB lands in `dist/` and is copied to `~/Downloads/kindle`.
 
+## Books
+
+- **Learn ClickHouse** (`learn-clickhouse`) — from first query to
+  production, tested on ClickHouse 26.11.
+
 ## Requirements
 
 - Python 3.11 or later
