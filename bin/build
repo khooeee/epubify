@@ -13,16 +13,12 @@ from epub import make_epub  # noqa: E402
 from examples import render_examples  # noqa: E402
 from lint import lint  # noqa: E402
 
-KINDLE = pathlib.Path.home() / "Downloads" / "kindle"
-
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("slug", help="folder name under books/")
     parser.add_argument("--check", action="store_true",
                         help="run the examples without building")
-    parser.add_argument("--no-copy", action="store_true",
-                        help=f"don't copy the EPUB to {KINDLE}")
     parser.add_argument("--no-lint", action="store_true",
                         help="skip the style check")
     args = parser.parse_args()
@@ -42,9 +38,6 @@ def main():
 
     epub = make_epub(book, chapters, ROOT / "styles", ROOT / "dist")
     print(f"built {epub}")
-    if not args.no_copy and KINDLE.is_dir():
-        shutil.copy2(epub, KINDLE / epub.name)
-        print(f"copied to {KINDLE / epub.name}")
 
 
 if __name__ == "__main__":

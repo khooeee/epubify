@@ -5,8 +5,7 @@ A collection of books written as Markdown and built into EPUBs.
 ## Code map
 
 - `books/<slug>/` — one book: `book.toml` settings and `chapters/*.md`.
-- `bin/build` — builds a book into `dist/` and copies it to the
-  e-reader folder.
+- `bin/build` — builds a book into `dist/`.
 - `lib/book.py` — reads `book.toml`.
 - `lib/lint.py` — checks the skill's style rules.
 - `lib/examples.py` — runs code blocks and inserts their output.
