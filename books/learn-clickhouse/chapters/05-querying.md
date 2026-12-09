@@ -91,7 +91,8 @@ condition. It lets you compute many filtered metrics in one pass:
 SELECT
     countIf(event_type = 'purchase') AS purchases,
     sumIf(revenue, device = 'mobile') AS mobile_revenue,
-    round(avgIf(duration_ms, event_type = 'view')) AS avg_view_ms
+    round(avgIf(duration_ms, event_type = 'view'))
+        AS avg_view_ms
 FROM shop.events;
 ```
 

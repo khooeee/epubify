@@ -9,8 +9,9 @@ description: >-
 # Make EPUB
 
 Write a book as Markdown chapters in `books/<slug>/`, then build it with
-`bin/build <slug>`. The build runs every code example, inserts the real
-output, and makes the EPUB in the output folder.
+`bin/build <slug>`. The build checks style rules, runs every code
+example, inserts the real output, and makes the EPUB in the output
+folder.
 
 ## Settings
 
@@ -20,9 +21,9 @@ Edit these to change every book.
 |---|---|
 | Output folder | `dist/` |
 | File name | `<Title> v<version>.epub` |
-| Chapter length | 1,500–2,500 words |
-| Code line width | 64 characters at most |
-| Chapter ending | Summary bullets, then 3–5 exercises |
+| Chapter length | 600–2,500 words |
+| Code line width | 64 characters at most, except JSON data lines |
+| Chapter ending | Ends with `## Summary` bullets, then `## Exercises` (3–5 items) |
 | Exercise answers | One appendix at the end of the book |
 
 ## Preferences
@@ -57,7 +58,8 @@ The user's taste in books. When they say how they want books, add it here.
 3. Check facts that change between versions against current docs
    before writing them. Prefer stable concepts over version trivia.
 4. Write each chapter. Keep it to one idea, with the settings above.
-5. Build and fix every failing example. Then report the EPUB's path.
+5. Build and fix every failing example and style violation. Then
+   report the EPUB's path.
 
 ## Code examples
 

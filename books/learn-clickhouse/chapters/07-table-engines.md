@@ -134,15 +134,18 @@ CREATE TABLE shop.daily_totals
 ENGINE = SummingMergeTree
 ORDER BY (day, country);
 
-INSERT INTO shop.daily_totals VALUES ('2026-01-01', 'US', 10, 1.50);
-INSERT INTO shop.daily_totals VALUES ('2026-01-01', 'US', 5, 2.00);
+INSERT INTO shop.daily_totals
+VALUES ('2026-01-01', 'US', 10, 1.50);
+INSERT INTO shop.daily_totals
+VALUES ('2026-01-01', 'US', 5, 2.00);
 ```
 
 Because merges may not have happened, **always aggregate again** when
 reading:
 
 ```sql
-SELECT day, country, sum(views) AS views, sum(revenue) AS revenue
+SELECT
+    day, country, sum(views) AS views, sum(revenue) AS revenue
 FROM shop.daily_totals
 GROUP BY day, country;
 ```
