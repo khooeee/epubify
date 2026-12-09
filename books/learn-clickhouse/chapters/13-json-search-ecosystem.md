@@ -118,7 +118,8 @@ INSERT INTO shop.messages
 SELECT
     number,
     concat(
-        ['user', 'order', 'cart', 'payment'][number % 4 + 1], ' ',
+        ['user', 'order', 'cart', 'payment'][number % 4 + 1],
+        ' ',
         ['created', 'updated', 'viewed'][number % 3 + 1],
         if(number % 50000 = 7, ' disk full error', ' ok'))
 FROM numbers(500000);
@@ -191,7 +192,8 @@ The nearest documents to a query vector:
 SELECT
     id,
     title,
-    round(cosineDistance(embedding, [0.85, 0.2, 0.05]), 4) AS dist
+    round(cosineDistance(embedding, [0.85, 0.2, 0.05]), 4)
+        AS dist
 FROM shop.docs
 ORDER BY dist
 LIMIT 2;

@@ -264,7 +264,8 @@ One million rows of events fit in a few megabytes.
 some data to a file:
 
 ```sql
-INSERT INTO FUNCTION file('/tmp/chbook-sample.csv', 'CSVWithNames')
+INSERT INTO FUNCTION
+    file('/tmp/chbook-sample.csv', 'CSVWithNames')
 SELECT * FROM shop.users LIMIT 1000
 SETTINGS engine_file_truncate_on_insert = 1;
 ```

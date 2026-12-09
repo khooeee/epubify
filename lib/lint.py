@@ -1,0 +1,135 @@
+"""Check a book against the make-epub skill's machine-checkable rules.
+
+File names and order, headings, chapter length, code width, chapter
+endings, and the answers appendix. Taste rules (one running example,
+idea before code, plain words) stay human-only.
+"""
+import json
+import re
+
+# Floor fits the shipped ClickHouse chapters (shortest: 678 words).
+MIN_WORDS = 600
+MAX_WORDS = 2500
+MAX_CODE_WIDTH = 64
+
+NAME = re.compile(r"^(\d{2})-[a-z0-9-]+\.md$")
+WORD = re.compile(r"\w[\w'-]*")
+BULLET = re.compile(r"\s*[-*]\s+\S")
+ITEM = re.compile(r"(?:[-*]|\d+[.)])\s+\S")  # top level only
+
+
+def lint(book):
+    """Return ["file:line: message", ...], empty when the book is clean."""
+    out = []
+    prefixes = {}
+    for chapter in book.chapters:
+        match = NAME.match(chapter.name)
+        if match:
+            prefixes.setdefault(match.group(1), []).append(chapter.name)
+        out.extend(_lint_file(chapter))
+    for prefix in sorted(prefixes):
+        names = prefixes[prefix]
+        if len(names) > 1:
+            out.append(f"book: prefix {prefix} used by {', '.join(names)}")
+    answers = [c for c in book.chapters
+               if "answer" in c.name and _number(c.name) >= 90]
+    if len(answers) != 1:
+        out.append(f"book: want one *answers* appendix, found {len(answers)}")
+    return out
+
+
+def _lint_file(path):
+    match = NAME.match(path.name)
+    if not match:
+        return [f"{path.name}:1: name it NN-slug.md so chapters sort in order"]
+    number = _number(path.name)
+    kind = "preface" if number == 0 else "appendix" if number >= 90 else "chapter"
+    prose, code, opener = _split(path.read_text().splitlines())
+    out = []
+    if opener is not None:
+        out.append(f"{path.name}:{opener}: fenced block never closes")
+    out.extend(_lint_head(path.name, prose, kind))
+    if kind == "chapter":
+        out.extend(_lint_words(path.name, prose))
+        out.extend(_lint_ending(path.name, prose))
+    out.extend(_lint_width(path.name, code))
+    return out
+
+
+def _number(name):
+    match = NAME.match(name)
+    return int(match.group(1)) if match else -1
+
+
+def _split(lines):
+    """Split lines into (prose, code, bad_fence), all with 1-based numbers."""
+    prose, code = [], []
+    in_fence, opener = False, None
+    for number, line in enumerate(lines, 1):
+        if line.startswith("```"):
+            if not in_fence:
+                opener = number
+            else:
+                opener = None
+            in_fence = not in_fence
+            continue
+        (code if in_fence else prose).append((number, line))
+    return prose, code, opener if in_fence else None
+
+
+def _lint_head(name, prose, kind):
+    nonblank = [(n, line) for n, line in prose if line.strip()]
+    if not nonblank or not nonblank[0][1].startswith("# "):
+        return [f"{name}:1: start with one '# Heading'"]
+    top_number, top = nonblank[0]
+    out = []
+    for number, line in nonblank[1:]:
+        if line.startswith("# "):
+            out.append(f"{name}:{number}: only one '# Heading' per file")
+    marked = "{.unnumbered}" in top
+    if kind == "chapter" and marked:
+        out.append(f"{name}:{top_number}: chapters are numbered, drop '{{.unnumbered}}'")
+    if kind in ("preface", "appendix") and not marked:
+        out.append(f"{name}:{top_number}: mark the heading '{{.unnumbered}}'")
+    return out
+
+
+def _lint_words(name, prose):
+    count = len(WORD.findall(" ".join(line for _, line in prose)))
+    if count < MIN_WORDS or count > MAX_WORDS:
+        return [f"{name}:1: {count} words, want {MIN_WORDS}-{MAX_WORDS}"]
+    return []
+
+
+def _lint_ending(name, prose):
+    heads = [(n, line[3:].strip()) for n, line in prose if line.startswith("## ")]
+    if len(heads) < 2 or [h for _, h in heads[-2:]] != ["Summary", "Exercises"]:
+        return [f"{name}:1: end with '## Summary' bullets, then '## Exercises'"]
+    sum_at, ex_at = heads[-2][0], heads[-1][0]
+    summary = [line for n, line in prose if sum_at < n < ex_at]
+    exercises = [line for n, line in prose if n > ex_at]
+    out = []
+    if not any(BULLET.match(line) for line in summary):
+        out.append(f"{name}:{sum_at}: '## Summary' wants bullet points")
+    found = sum(1 for line in exercises if ITEM.match(line))
+    if found < 3 or found > 5:
+        out.append(f"{name}:{ex_at}: want 3-5 exercises, found {found}")
+    return out
+
+
+def _lint_width(name, code):
+    out = []
+    for n, line in code:
+        if len(line) <= MAX_CODE_WIDTH or _is_json(line):
+            continue
+        out.append(f"{name}:{n}: code line is {len(line)} chars, max {MAX_CODE_WIDTH}")
+    return out
+
+
+def _is_json(line):
+    """Single-line JSON data (JSONEachRow) can't wrap, so width is exempt."""
+    try:
+        json.loads(line)
+    except ValueError:
+        return False
+    return True

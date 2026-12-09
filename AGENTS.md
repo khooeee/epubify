@@ -8,6 +8,7 @@ A collection of books written as Markdown and built into EPUBs.
 - `bin/build` — builds a book into `dist/` and copies it to the
   e-reader folder.
 - `lib/book.py` — reads `book.toml`.
+- `lib/lint.py` — checks the skill's style rules.
 - `lib/examples.py` — runs code blocks and inserts their output.
 - `lib/runners/` — one runner per tool, such as `clickhouse.py`.
 - `lib/epub.py` — calls pandoc.
@@ -18,4 +19,6 @@ A collection of books written as Markdown and built into EPUBs.
 ## Check
 
 `bin/build <slug> --check` runs every example in a book without
-building it. Run it for each book you change.
+building it. Run it for each book you change. The build also lints
+style rules; `--no-lint` skips that. Run `python3 -m unittest` for
+`lib/` changes.

@@ -21,7 +21,8 @@ ClickHouse protects itself with table settings:
 ```sql
 SELECT name, value
 FROM system.merge_tree_settings
-WHERE name IN ('parts_to_delay_insert', 'parts_to_throw_insert');
+WHERE name IN ('parts_to_delay_insert',
+    'parts_to_throw_insert');
 ```
 
 Once a partition has more than `parts_to_delay_insert` active parts,
