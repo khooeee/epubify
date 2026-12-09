@@ -41,11 +41,11 @@ def chapter(body_words=1486):
 
 
 class LintTest(unittest.TestCase):
-    def check(self, files):
+    def check(self, files, toml=TOML):
         tmp = tempfile.TemporaryDirectory()
         self.addCleanup(tmp.cleanup)
         root = pathlib.Path(tmp.name)
-        (root / "book.toml").write_text(TOML)
+        (root / "book.toml").write_text(toml)
         chapters = root / "chapters"
         chapters.mkdir()
         for name, text in files.items():
@@ -143,6 +143,22 @@ class LintTest(unittest.TestCase):
         self.assertEqual(self.book(text), [])
         not_json = chapter() + "\n```js\n{ a: '" + "x" * 100 + "' }\n```\n"
         self.assertIn("chars", self.book(not_json)[0])
+
+    def test_block_length(self):
+        def block(lines, fence="sql"):
+            return f"\n```{fence}\n" + "SELECT 1\n" * lines + "```\n"
+        self.assertEqual(self.book(chapter() + block(8)), [])
+        problems = self.book(chapter() + block(9))
+        self.assertEqual(len(problems), 1)
+        self.assertIn("9 lines, max 8", problems[0])
+        hidden = chapter() + block(20, "{.sql .hide}") + "\n```{.sql .hide}\n" + "x" * 99 + "\n```\n"
+        self.assertEqual(self.book(hidden), [])
+        roomy = self.check({
+            "00-preface.md": PREFACE,
+            "01-one.md": chapter() + block(20),
+            "90-answers.md": ANSWERS,
+        }, TOML + "max_code_lines = 20\n")
+        self.assertEqual(roomy, [])
 
     def test_unterminated_fence(self):
         text = chapter() + "\n```sql\nSELECT 1\n"

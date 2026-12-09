@@ -1,7 +1,7 @@
 """Check a book against the make-epub skill's machine-checkable rules.
 
-File names and order, headings, chapter length, code width, chapter
-endings, and the answers appendix. Taste rules (one running example,
+File names and order, headings, chapter length, code block length and
+width, chapter endings, and the answers appendix. Taste rules (one running example,
 idea before code, plain words) stay human-only.
 """
 import json
@@ -26,7 +26,7 @@ def lint(book):
         match = NAME.match(chapter.name)
         if match:
             prefixes.setdefault(match.group(1), []).append(chapter.name)
-        out.extend(_lint_file(chapter))
+        out.extend(_lint_file(chapter, book.max_code_lines))
     for prefix in sorted(prefixes):
         names = prefixes[prefix]
         if len(names) > 1:
@@ -38,13 +38,13 @@ def lint(book):
     return out
 
 
-def _lint_file(path):
+def _lint_file(path, max_lines):
     match = NAME.match(path.name)
     if not match:
         return [f"{path.name}:1: name it NN-slug.md so chapters sort in order"]
     number = _number(path.name)
     kind = "preface" if number == 0 else "appendix" if number >= 90 else "chapter"
-    prose, code, opener = _split(path.read_text().splitlines())
+    prose, blocks, opener = _split(path.read_text().splitlines())
     out = []
     if opener is not None:
         out.append(f"{path.name}:{opener}: fenced block never closes")
@@ -52,7 +52,8 @@ def _lint_file(path):
     if kind == "chapter":
         out.extend(_lint_words(path.name, prose))
         out.extend(_lint_ending(path.name, prose))
-    out.extend(_lint_width(path.name, code))
+    for block in blocks:
+        out.extend(_lint_code(path.name, block, max_lines))
     return out
 
 
@@ -62,19 +63,24 @@ def _number(name):
 
 
 def _split(lines):
-    """Split lines into (prose, code, bad_fence), all with 1-based numbers."""
-    prose, code = [], []
-    in_fence, opener = False, None
+    """Split lines into (prose, blocks, bad_fence), with 1-based numbers.
+
+    Each block is (opening line, fence classes, [(number, line), ...]).
+    """
+    prose, blocks, block = [], [], None
     for number, line in enumerate(lines, 1):
         if line.startswith("```"):
-            if not in_fence:
-                opener = number
+            if block is None:
+                classes = line[3:].strip("{} ").replace(".", " ").split()
+                block = (number, classes, [])
             else:
-                opener = None
-            in_fence = not in_fence
-            continue
-        (code if in_fence else prose).append((number, line))
-    return prose, code, opener if in_fence else None
+                blocks.append(block)
+                block = None
+        elif block is None:
+            prose.append((number, line))
+        else:
+            block[2].append((number, line))
+    return prose, blocks, block[0] if block else None
 
 
 def _lint_head(name, prose, kind):
@@ -117,9 +123,14 @@ def _lint_ending(name, prose):
     return out
 
 
-def _lint_width(name, code):
+def _lint_code(name, block, max_lines):
+    opener, classes, lines = block
+    if "hide" in classes:  # never printed
+        return []
     out = []
-    for n, line in code:
+    if len(lines) > max_lines:
+        out.append(f"{name}:{opener}: code block is {len(lines)} lines, max {max_lines}")
+    for n, line in lines:
         if len(line) <= MAX_CODE_WIDTH or _is_json(line):
             continue
         out.append(f"{name}:{n}: code line is {len(line)} chars, max {MAX_CODE_WIDTH}")
