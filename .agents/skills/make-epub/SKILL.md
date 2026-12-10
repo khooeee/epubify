@@ -117,6 +117,12 @@ language, as `harbor.py` does: each block runs as a shell script in
 the state folder, and the runner masks IDs and timings so output stays
 stable.
 
+## Send to Kindle
+
+Only when the user asks, run `bin/send <slug>` after building. It saves
+a Gmail draft to their Kindle with the book attached. It never sends;
+tell the user to send the draft from Gmail.
+
 ## Revising a book
 
 Edit the chapters, bump `version` in `book.toml`, and rebuild. The old

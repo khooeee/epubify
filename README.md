@@ -20,6 +20,33 @@ bin/build learn-clickhouse
 
 The EPUB lands in `dist/`.
 
+## Send to Kindle
+
+```bash
+bin/send learn-clickhouse
+```
+
+This saves a Gmail draft to your Kindle with the book attached. Send it
+from Gmail yourself. To set it up:
+
+1. In Amazon's [Manage Your Content and Devices](https://www.amazon.com/mycd),
+   open Preferences → Personal Document Settings. Add your Gmail address
+   to the approved senders and copy your Kindle address.
+2. Put the Kindle address in `~/.config/epubify/.env`:
+
+   ```bash
+   KINDLE_EMAIL=yourname@kindle.com
+   ```
+
+3. Let [gog](https://github.com/openclaw/gogcli) create drafts, but not
+   send:
+
+   ```bash
+   gog config no-send set you@gmail.com
+   gog auth add you@gmail.com --services gmail --gmail-scope=readonly \
+     --extra-scopes https://www.googleapis.com/auth/gmail.compose
+   ```
+
 ## Books
 
 - **Learn ClickHouse** (`learn-clickhouse`) — from first query to
@@ -35,6 +62,7 @@ The EPUB lands in `dist/`.
 
 - Python 3.11 or later
 - [pandoc](https://pandoc.org)
+- [gog](https://github.com/openclaw/gogcli), only to send to Kindle
 - Whatever a book's examples run on, such as `clickhouse`, or
   Docker and [uv](https://docs.astral.sh/uv/) for Harbor, or uv for
   Python books

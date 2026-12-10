@@ -6,7 +6,10 @@ A collection of books written as Markdown and built into EPUBs.
 
 - `books/<slug>/` — one book: `book.toml` settings and `chapters/*.md`.
 - `bin/build` — builds a book into `dist/`.
+- `bin/send` — drafts an email to the user's Kindle with a book attached.
 - `lib/book.py` — reads `book.toml`.
+- `lib/kindle.py` — makes that draft with `gog`.
+- `lib/env.py` — reads the Kindle address from the user's `.env`.
 - `lib/lint.py` — checks the skill's style rules.
 - `lib/examples.py` — runs code blocks and inserts their output.
 - `lib/runners/` — one runner per tool: `clickhouse.py`, `harbor.py`
