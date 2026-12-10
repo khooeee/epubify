@@ -2,9 +2,6 @@
 title = "Learn ClickHouse"
 subtitle = "From first query to production"
 author = "Chris Khoo"
-version = 2
+version = 3
 runner = "clickhouse"
-# Written before the bedtime rule; keeps its longer blocks and output.
-max_code_lines = 27
-max_output_lines = 30
-description = "A hands-on guide to ClickHouse, with every example tested on ClickHouse 26.11."
+description = "A bedtime guide to ClickHouse, the database for big questions, with every example tested on ClickHouse 26.11."

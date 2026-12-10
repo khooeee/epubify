@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 2560" width="1600" height="2560">
+  <!-- A distance-5 surface code as a bedtime quilt. Buttons are data qubits,
+       patches are stabilizers. Two patches lit up, so the moon's needle
+       stitches along the matching between them and mends the error. -->
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#150a28"/>
+      <stop offset="0.65" stop-color="#3a1c57"/>
+      <stop offset="1" stop-color="#1b0d33"/>
+    </linearGradient>
+    <g id="rose"><rect width="220" height="220" fill="#e39aa6"/>
+      <rect x="20" y="20" width="180" height="180" class="stitch" stroke="#8c3f5c"/></g>
+    <g id="blue"><rect width="220" height="220" fill="#39408c"/>
+      <rect x="20" y="20" width="180" height="180" class="stitch" stroke="#aab4ee"/></g>
+    <g id="pair"><use href="#rose"/><use href="#blue" x="220"/></g>
+    <g id="row"><use href="#pair"/><use href="#pair" x="440"/></g>
+    <!-- half patches on the border, flat side on y=0 -->
+    <g id="rose-edge"><path d="M0 0 A110 110 0 0 1 220 0 Z" fill="#e39aa6"/>
+      <path d="M26 -14 A86 86 0 0 1 194 -14" class="stitch" stroke="#8c3f5c"/></g>
+    <g id="blue-edge"><path d="M0 0 A110 110 0 0 1 220 0 Z" fill="#39408c"/>
+      <path d="M26 -14 A86 86 0 0 1 194 -14" class="stitch" stroke="#aab4ee"/></g>
+    <g id="button"><circle r="31" fill="#f6ecd2" stroke="#1b0d33" stroke-width="7"/>
+      <circle cx="-9" r="6" fill="#1b0d33"/><circle cx="9" r="6" fill="#1b0d33"/></g>
+    <g id="buttons"><use href="#button"/><use href="#button" x="220"/><use href="#button" x="440"/>
+      <use href="#button" x="660"/><use href="#button" x="880"/></g>
+    <filter id="glow" x="-80%" y="-80%" width="260%" height="260%">
+      <feGaussianBlur stdDeviation="40"/>
+    </filter>
+    <g id="lit"><rect width="220" height="220" fill="#ffd45c" filter="url(#glow)" opacity="0.8"/>
+      <rect width="220" height="220" fill="#ffe08a"/>
+      <rect x="20" y="20" width="180" height="180" class="stitch" stroke="#a8641e"/></g>
+    <path id="star" d="M0 -14 Q2 -2 14 0 Q2 2 0 14 Q-2 2 -14 0 Q-2 -2 0 -14"/>
+    <style>.stitch { fill: none; stroke-width: 6; stroke-dasharray: 20 14; stroke-linecap: round }
+      .thread { fill: none; stroke: #ffd45c; stroke-width: 12; stroke-linecap: round }</style>
+  </defs>
+  <rect width="1600" height="2560" fill="url(#sky)"/>
+  <g fill="#f6ecd2">
+    <use href="#star" transform="translate(170 1120) scale(1.6)"/>
+    <use href="#star" transform="translate(620 1060)"/>
+    <use href="#star" transform="translate(1480 1560) scale(1.3)"/>
+    <use href="#star" transform="translate(1450 150) scale(1.4)"/>
+    <use href="#star" transform="translate(120 2290) scale(1.2)"/>
+    <circle cx="420" cy="1150" r="5"/><circle cx="860" cy="1010" r="4"/>
+    <circle cx="90" cy="1480" r="5"/><circle cx="1520" cy="1900" r="5"/>
+    <circle cx="1500" cy="980" r="5"/><circle cx="130" cy="1880" r="4"/>
+    <circle cx="1180" cy="90" r="5"/><circle cx="820" cy="80" r="4"/>
+    <circle cx="1530" cy="520" r="5"/><circle cx="60" cy="700" r="4"/>
+    <circle cx="1440" cy="2260" r="4"/>
+  </g>
+  <g transform="translate(740 1800) rotate(-7) scale(0.92) translate(-440 -440)">
+    <use href="#rose-edge" x="220"/><use href="#rose-edge" x="660"/>
+    <use href="#rose-edge" transform="translate(220 880) rotate(180)"/>
+    <use href="#rose-edge" transform="translate(660 880) rotate(180)"/>
+    <use href="#blue-edge" transform="translate(0 220) rotate(-90)"/>
+    <use href="#blue-edge" transform="translate(0 660) rotate(-90)"/>
+    <use href="#blue-edge" transform="translate(880 220) rotate(90)"/>
+    <use href="#blue-edge" transform="translate(880 660) rotate(90)"/>
+    <use href="#row"/>
+    <use href="#row" transform="translate(880 220) scale(-1 1)"/>
+    <use href="#row" y="440"/>
+    <use href="#row" transform="translate(880 660) scale(-1 1)"/>
+    <use href="#lit" x="660" y="0"/><use href="#lit" x="220" y="440"/>
+    <use href="#buttons"/><use href="#buttons" y="220"/><use href="#buttons" y="440"/>
+    <use href="#buttons" y="660"/><use href="#buttons" y="880"/>
+    <!-- the mending -->
+    <path d="M770 110 L330 550" stroke="#1b0d33" stroke-width="30" stroke-linecap="round"/>
+    <path d="M770 110 L330 550" stroke="#ffd45c" stroke-width="18" stroke-dasharray="52 30" stroke-linecap="round"/>
+    <path d="M330 550 C260 600 250 700 300 730 S350 730 331 712" class="thread"/>
+    <path d="M331 690 Q352 690 350 716 L338 1010 Q331 1030 324 1010 L312 716 Q310 690 331 690 Z"
+          fill="#f6ecd2" stroke="#1b0d33" stroke-width="8" stroke-linejoin="round"/>
+    <path d="M331 712 V760" stroke="#1b0d33" stroke-width="10" stroke-linecap="round"/>
+  </g>
+  <!-- moon, thread and needle -->
+  <path d="M1340 925 a130 130 0 1 0 116 190 a104 104 0 1 1 -116 -190" fill="#f9e7b0"/>
+  <path d="M1452 1118 C1500 1330 1330 1230 1310 1360 S1150 1500 1004 1462" class="thread"/>
+</svg>

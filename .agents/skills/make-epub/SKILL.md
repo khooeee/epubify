@@ -69,12 +69,15 @@ The user's taste in books. When they say how they want books, add it here.
 3. Outline the chapters. Name files so they sort in reading order in
    `books/<slug>/chapters/`: `00-preface.md`, `01-...md`, then
    appendices as `90-...md`. Each file starts with one `#` heading.
-   Mark the preface and appendices `{.unnumbered}`.
+   Mark the preface and appendices `{.unnumbered}`. The build puts
+   `books/bedtime-series.md` before the preface, so the preface needn't
+   explain the series.
 4. Check facts that change between versions against current docs
    before writing them. Prefer stable concepts over version trivia.
 5. Write each chapter. Keep it to one idea, with the settings above.
-6. Build and fix every failing example and style violation.
-7. Finish the license check. Then report the EPUB's path and anything
+6. Draw the cover, as described below.
+7. Build and fix every failing example and style violation.
+8. Finish the license check. Then report the EPUB's path and anything
    the check left open.
 
 ## Code examples
@@ -119,6 +122,26 @@ blocks. A runner for a command-line tool can use `console` as its
 language, as `harbor.py` does: each block runs as a shell script in
 the state folder, and the runner masks IDs and timings so output stays
 stable.
+
+## Cover
+
+Each book has cover art in `books/<slug>/cover.svg`. The build sets
+"Bedtime Series" on top, with the title, subtitle and author from
+`book.toml`, and renders it. `bin/build <slug> --cover` draws only the
+cover; look at the image and fix it until it's good.
+
+- The covers are one bedtime series: a flat night scene with stars, a
+  crescent moon and one strong sky color no other book uses.
+- Turn the book's central idea into one playful picture. ClickHouse is
+  a house of columns with one column lit; Stim's surface code is a
+  quilt being mended.
+- The canvas is 1600×2560. Keep the top 900 and bottom 200 dark and
+  nearly empty for the lettering.
+- Put light against dark, so it still reads in gray on an e-ink
+  screen and as a small thumbnail.
+- Draw no words; the build adds them.
+- Draw everything yourself. Look up the logo of the tool, and of any
+  other product with its name, and stay clear of both.
 
 ## License check
 

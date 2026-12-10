@@ -12,9 +12,8 @@ a score. It can do this for thousands of tasks at once, with any
 agent and any model, on your laptop or in the cloud.
 
 This book teaches Harbor from the first task to a small benchmark of
-your own. It is written to be read away from a screen. The prose
-carries every idea. The code is short and shows the idea; you never
-need to type it in.
+your own. The prose carries every idea. The code is short and shows
+the idea; you never need to type it in.
 
 ## Who this book is for {.unnumbered}
 

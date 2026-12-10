@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 2560" width="1600" height="2560">
+  <!-- A house built from columns. One click lights one column: ClickHouse
+       reads only the columns a query asks for. -->
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#090d2b"/>
+      <stop offset="0.6" stop-color="#1d2463"/>
+      <stop offset="1" stop-color="#46509f"/>
+    </linearGradient>
+    <pattern id="dark" x="350" y="1140" width="100" height="72" patternUnits="userSpaceOnUse">
+      <rect x="9" y="8" width="82" height="56" rx="7" fill="#4a55a8"/>
+    </pattern>
+    <pattern id="lit" x="350" y="1140" width="100" height="72" patternUnits="userSpaceOnUse">
+      <rect x="9" y="8" width="82" height="56" rx="7" fill="#ffe94d"/>
+    </pattern>
+    <clipPath id="house"><path d="M800 1190 L1250 1640 V2292 H350 V1640 Z"/></clipPath>
+    <filter id="glow" x="-200%" y="-20%" width="500%" height="140%">
+      <feGaussianBlur stdDeviation="42"/>
+    </filter>
+    <path id="star" d="M0 -14 Q2 -2 14 0 Q2 2 0 14 Q-2 2 -14 0 Q-2 -2 0 -14"/>
+  </defs>
+  <rect width="1600" height="2560" fill="url(#sky)"/>
+  <g fill="#f6ecd2">
+    <use href="#star" transform="translate(160 1130) scale(1.6)"/>
+    <use href="#star" transform="translate(1390 1500) scale(1.5)"/>
+    <use href="#star" transform="translate(220 1560)"/>
+    <use href="#star" transform="translate(1440 130) scale(1.4)"/>
+    <circle cx="430" cy="1080" r="5"/><circle cx="640" cy="1010" r="4"/>
+    <circle cx="340" cy="1330" r="6"/><circle cx="110" cy="1390" r="4"/>
+    <circle cx="1510" cy="1300" r="5"/><circle cx="1470" cy="1720" r="4"/>
+    <circle cx="150" cy="1800" r="5"/><circle cx="880" cy="980" r="5"/>
+    <circle cx="1180" cy="90" r="5"/><circle cx="820" cy="80" r="4"/>
+    <circle cx="1520" cy="420" r="5"/><circle cx="60" cy="620" r="4"/>
+  </g>
+  <path d="M1340 925 a130 130 0 1 0 116 190 a104 104 0 1 1 -116 -190" fill="#f9e7b0"/>
+  <!-- hills -->
+  <ellipse cx="1250" cy="2640" rx="1150" ry="430" fill="#161b4e"/>
+  <ellipse cx="500" cy="2700" rx="1500" ry="440" fill="#0b0f33"/>
+  <!-- chimney, asleep -->
+  <rect x="455" y="1290" width="104" height="300" fill="#0b0f33"/>
+  <rect x="437" y="1270" width="140" height="44" rx="6" fill="#0b0f33"/>
+  <g fill="none" stroke="#aab2ea" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M490 1190 h46 l-46 52 h46" stroke-width="13"/>
+    <path d="M400 1080 h58 l-58 66 h58" stroke-width="15"/>
+    <path d="M276 940 h74 l-74 84 h74" stroke-width="18"/>
+  </g>
+  <!-- the house -->
+  <g clip-path="url(#house)">
+    <rect x="350" y="1140" width="900" height="1160" fill="#10153f"/>
+    <rect x="350" y="1140" width="900" height="1160" fill="url(#dark)"/>
+  </g>
+  <rect x="965" y="1430" width="70" height="850" fill="#ffd84d" opacity="0.75" filter="url(#glow)"/>
+  <rect x="950" y="1140" width="100" height="1160" fill="url(#lit)" clip-path="url(#house)"/>
+  <path d="M250 1700 L800 1150 L1350 1700" fill="none" stroke="#0b0f33" stroke-width="64"
+        stroke-linejoin="round" stroke-linecap="round"/>
+  <!-- the click -->
+  <g stroke="#f6ecd2" stroke-width="16" stroke-linecap="round">
+    <path d="M1000 1936 V1880 M1050 1957 L1090 1917 M950 1957 L910 1917 M935 2006 H880"/>
+  </g>
+  <path transform="translate(1000 2000) rotate(-4) scale(1.5)"
+        d="M0 0 V196 L46 154 L78 226 L112 211 L80 141 H142 Z"
+        fill="#f6ecd2" stroke="#0b0f33" stroke-width="10" stroke-linejoin="round"/>
+</svg>

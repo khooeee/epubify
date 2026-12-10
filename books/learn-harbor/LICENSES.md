@@ -17,7 +17,11 @@ covers it. Some bundled benchmark adapters have licenses of their own;
 the book uses none of them.
 
 Every task, agent, log and dataset in the book is its own. It copies
-nothing from Harbor Hub. There are no images, fonts or cover.
+nothing from Harbor Hub.
+
+The cover art is original. Its lettering is drawn into the image with
+Iowan Old Style, a macOS font; the book includes no font files.
+There are no other images.
 
 ## Names
 
@@ -37,6 +41,8 @@ nothing from Harbor Hub. There are no images, fonts or cover.
 
 "Learn Harbor" names the book's subject, so it is probably fine. The
 real risk is a reader taking it for a book on the container registry.
+That Harbor's logo is a lighthouse, so the cover has no lighthouse or
+shipping containers.
 
 ## Wording overlap
 
@@ -53,6 +59,8 @@ No copied passages.
 
 ## Not checked
 
+- Whether the macOS license allows Iowan Old Style on a published
+  cover.
 - Harbor Hub's acceptable use page.
 - USPTO records directly; only a web search.
 

@@ -1,0 +1,106 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 2560" width="1600" height="2560">
+  <!-- Each boat in the harbor is a sandbox. A robot builds its castle in
+       one, and the flag on top says it passed. No lighthouse: that is the
+       logo of Harbor, the container registry. -->
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#041820"/>
+      <stop offset="1" stop-color="#1d7077"/>
+    </linearGradient>
+    <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0f5660"/>
+      <stop offset="1" stop-color="#031218"/>
+    </linearGradient>
+    <linearGradient id="swell" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#093740"/>
+      <stop offset="1" stop-color="#093740" stop-opacity="0"/>
+    </linearGradient>
+    <filter id="glow" x="-200%" y="-200%" width="500%" height="500%">
+      <feGaussianBlur stdDeviation="46"/>
+    </filter>
+    <path id="star" d="M0 -14 Q2 -2 14 0 Q2 2 0 14 Q-2 2 -14 0 Q-2 -2 0 -14"/>
+    <path id="wave" d="M0 0 q35 -22 70 0 t70 0 t70 0" fill="none" stroke-width="7" stroke-linecap="round"/>
+    <!-- a wall with three teeth, 80 wide -->
+    <path id="teeth" d="M0 0 V-24 H18 V-8 H31 V-24 H49 V-8 H62 V-24 H80 V0 Z"/>
+    <g id="far-boat">
+      <path d="M-80 0 H80 Q70 40 46 44 H-46 Q-70 40 -80 0 Z" fill="#05232b"/>
+      <path d="M-40 0 V-44 H-28 V-36 H-16 V-60 H16 V-36 H28 V-44 H40 V0 Z" fill="#b99a5c"/>
+      <path d="M0 -60 V-104 L34 -90 L0 -78" fill="#f6ecd2" stroke="#b99a5c" stroke-width="4"/>
+    </g>
+  </defs>
+  <rect width="1600" height="2560" fill="url(#sky)"/>
+  <g fill="#f6ecd2">
+    <use href="#star" transform="translate(150 1080) scale(1.5)"/>
+    <use href="#star" transform="translate(660 1040)"/>
+    <use href="#star" transform="translate(1490 1400) scale(1.3)"/>
+    <use href="#star" transform="translate(300 1440) scale(1.2)"/>
+    <use href="#star" transform="translate(1450 150) scale(1.4)"/>
+    <circle cx="520" cy="1200" r="5"/><circle cx="880" cy="1150" r="4"/>
+    <circle cx="1080" cy="1010" r="5"/><circle cx="110" cy="1290" r="5"/>
+    <circle cx="620" cy="1390" r="4"/><circle cx="1230" cy="1340" r="5"/>
+    <circle cx="1180" cy="90" r="5"/><circle cx="1530" cy="560" r="5"/>
+    <circle cx="820" cy="80" r="4"/><circle cx="50" cy="760" r="4"/>
+  </g>
+  <path d="M1340 925 a130 130 0 1 0 116 190 a104 104 0 1 1 -116 -190" fill="#f9e7b0"/>
+  <!-- the harbor and the other sandboxes -->
+  <path d="M0 1590 Q170 1560 330 1660 T560 1722 H0 Z" fill="#072b34"/>
+  <path d="M1600 1600 Q1500 1590 1390 1660 T1180 1722 H1600 Z" fill="#072b34"/>
+  <rect y="1720" width="1600" height="840" fill="url(#sea)"/>
+  <use href="#far-boat" transform="translate(190 1775)"/>
+  <use href="#far-boat" transform="translate(735 1742) scale(0.7)"/>
+  <use href="#far-boat" transform="translate(1480 1785) scale(1.1)"/>
+  <!-- the robot's sandbox -->
+  <g transform="translate(800 2060) rotate(-2) scale(1.32)">
+    <path d="M400 10 V-232 Q400 -262 372 -262" fill="none" stroke="#06262e" stroke-width="14"/>
+    <circle cx="372" cy="-215" r="70" fill="#ffe9a0" filter="url(#glow)"/>
+    <rect x="350" y="-248" width="44" height="58" rx="12" fill="#ffe9a0" stroke="#06262e" stroke-width="9"/>
+    <!-- castle -->
+    <path d="M165 -300 V-440" stroke="#06262e" stroke-width="11" stroke-linecap="round"/>
+    <path d="M165 -440 H310 L282 -394 L310 -348 H165 Z" fill="#f6ecd2" stroke="#06262e" stroke-width="9" stroke-linejoin="round"/>
+    <path d="M198 -396 l20 22 l40 -44" fill="none" stroke="#1d7077" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/>
+    <g fill="#e9c777">
+      <rect x="115" y="-300" width="100" height="280"/><use href="#teeth" transform="translate(109 -299) scale(1.4 1)"/>
+      <rect x="20" y="-206" width="80" height="190"/><use href="#teeth" x="20" y="-205"/>
+      <rect x="230" y="-206" width="80" height="190"/><use href="#teeth" x="230" y="-205"/>
+      <rect x="90" y="-150" width="150" height="130"/>
+    </g>
+    <g fill="#b98c43">
+      <path d="M185 -300 H215 V-150 H185 Z M76 -206 H100 V-20 H76 Z M286 -206 H310 V-20 H286 Z"/>
+    </g>
+    <g fill="#5e431c">
+      <path d="M135 -20 V-84 a30 30 0 0 1 60 0 V-20 Z M150 -220 v-24 a12 12 0 0 1 24 0 v24 Z"/>
+      <path d="M47 -140 v-22 a10 10 0 0 1 20 0 v22 Z M256 -140 v-22 a10 10 0 0 1 20 0 v22 Z"/>
+    </g>
+    <path d="M-410 14 Q-330 -44 -200 -34 Q-80 -26 30 -38 Q180 -60 410 14 Z" fill="#f3d68c"/>
+    <!-- bucket -->
+    <path d="M-78 -92 Q-42 -150 -6 -92" fill="none" stroke="#f6ecd2" stroke-width="8"/>
+    <path d="M-84 -96 H0 L-14 -24 H-70 Z" fill="#c9584c" stroke="#06262e" stroke-width="8" stroke-linejoin="round"/>
+    <!-- robot -->
+    <g stroke="#06262e" stroke-width="9" stroke-linejoin="round" stroke-linecap="round">
+      <path d="M-240 -250 V-292" fill="none"/>
+      <circle cx="-240" cy="-304" r="16" fill="#ffe9a0"/>
+      <path d="M-304 -112 L-352 -160 M-176 -112 L-124 -138" fill="none" stroke-width="20" stroke="#d8e6e2"/>
+      <path d="M-124 -220 V-96" fill="none" stroke="#b98c43" stroke-width="13"/>
+      <path d="M-146 -226 H-102" fill="none" stroke="#b98c43" stroke-width="13"/>
+      <path d="M-150 -104 H-98 V-60 Q-124 -22 -150 -60 Z" fill="#d8e6e2"/>
+      <rect x="-304" y="-136" width="128" height="112" rx="18" fill="#d8e6e2"/>
+      <rect x="-322" y="-256" width="164" height="124" rx="32" fill="#f6ecd2"/>
+      <circle cx="-272" cy="-198" r="15" fill="#06262e"/><circle cx="-208" cy="-198" r="15" fill="#06262e"/>
+      <path d="M-264 -164 q24 18 48 0" fill="none"/>
+      <circle cx="-240" cy="-80" r="16" fill="#c9584c"/>
+    </g>
+    <!-- hull -->
+    <path d="M-440 8 H440 Q412 130 310 168 H-310 Q-412 130 -440 8 Z" fill="#f6ecd2" stroke="#06262e" stroke-width="9" stroke-linejoin="round"/>
+    <path d="M-424 62 H424 Q394 136 310 168 H-310 Q-394 136 -424 62 Z" fill="#c9584c"/>
+  </g>
+  <!-- water over the hull, and lantern light on it -->
+  <path d="M0 2226 q80 -36 160 0 t160 0 t160 0 t160 0 t160 0 t160 0 t160 0 t160 0 t160 0 t160 0 V2460 H0 Z" fill="url(#swell)"/>
+  <g stroke="#ffe9a0" opacity="0.85">
+    <use href="#wave" x="1180" y="2275"/><use href="#wave" x="1050" y="2335"/><use href="#wave" x="1270" y="2390"/>
+  </g>
+  <g stroke="#3f9b98" opacity="0.75">
+    <use href="#wave" x="180" y="2290"/><use href="#wave" x="520" y="2315"/><use href="#wave" x="760" y="2385"/>
+    <use href="#wave" x="330" y="2375"/><use href="#wave" x="1010" y="2460"/><use href="#wave" x="1310" y="1960"/>
+    <use href="#wave" x="60" y="1930"/>
+  </g>
+</svg>

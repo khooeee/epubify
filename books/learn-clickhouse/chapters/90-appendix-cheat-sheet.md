@@ -1,5 +1,7 @@
 # Appendix A: Cheat Sheet {.unnumbered}
 
+For the morning, when you are back at a computer.
+
 ## Running ClickHouse {.unnumbered}
 
 ```{.bash .norun}
@@ -14,20 +16,17 @@ curl localhost:8123 --data-binary 'SELECT 1'   # HTTP
 ## A typical table {.unnumbered}
 
 ```{.sql .norun}
-CREATE TABLE events
-(
-    ts       DateTime64(3, 'UTC') CODEC(Delta, ZSTD(1)),
-    tenant   UInt32,
+CREATE TABLE events (
+    time     DateTime('UTC') CODEC(Delta, ZSTD),
     kind     LowCardinality(String),
-    user_id  UInt64,
-    props    JSON,
-    INDEX user_bf user_id TYPE bloom_filter GRANULARITY 1
-)
-ENGINE = MergeTree
-PARTITION BY toYYYYMM(ts)
-ORDER BY (tenant, kind, ts)
-TTL ts + INTERVAL 1 YEAR;
+    user_id  UInt32,
+    price    Decimal(10, 2)
+) ENGINE = MergeTree
+ORDER BY (kind, time);
 ```
+
+Optional lines: `PARTITION BY toYYYYMM(time)` before `ORDER BY`, and
+`TTL time + INTERVAL 1 YEAR` after it.
 
 ## Choosing an engine {.unnumbered}
 
