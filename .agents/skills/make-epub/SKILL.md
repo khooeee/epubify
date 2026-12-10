@@ -60,6 +60,10 @@ The user's taste in books. When they say how they want books, add it here.
    description = "One sentence for the e-reader's library."
    ```
 
+   A Python book sets `runner = "python"`, pins its libraries with
+   `packages = ["stim==1.16.0"]`, and can pick a version with
+   `python = "3.14"` when a library lacks wheels for newer ones.
+
 2. Outline the chapters before writing. Name files so they sort in
    reading order in `books/<slug>/chapters/`: `00-preface.md`,
    `01-...md`, then appendices as `90-...md`. Each file starts with one
@@ -100,12 +104,18 @@ So readers get the same output as the book:
 - Drop every table a chapter creates for a demo before it ends.
 - Name every result column, so headers stay short and readable.
 
+The Python runner keeps one interpreter for the whole book, in a
+fresh uv virtualenv with the book's pinned packages. A block that ends
+in an expression prints its value, like the Python prompt. Pass seeds
+to anything random.
+
 A topic with no runner gets one in `lib/runners/<name>.py`. It needs
-`LANGUAGE`, `reset(path)`, and `run(code)` returning `(ok, text)`. Add
-`write(name, text, append=False)` to support `file=` blocks. A runner
-for a command-line tool can use `console` as its language, as
-`harbor.py` does: each block runs as a shell script in the state
-folder, and the runner masks IDs and timings so output stays stable.
+`LANGUAGE`, `reset(path, book)`, and `run(code)` returning
+`(ok, text)`. Add `write(name, text, append=False)` to support `file=`
+blocks. A runner for a command-line tool can use `console` as its
+language, as `harbor.py` does: each block runs as a shell script in
+the state folder, and the runner masks IDs and timings so output stays
+stable.
 
 ## Revising a book
 

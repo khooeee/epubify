@@ -28,10 +28,13 @@ The EPUB lands in `dist/`.
   sandboxes, from first task to your own benchmark, tested on Harbor
   0.28.0. Its examples need Docker running and `uv`; the build
   installs its own pinned Harbor.
+- **Learn Stim** (`learn-stim`) — quantum error correction from zero,
+  tested on Stim 1.16.0.
 
 ## Requirements
 
 - Python 3.11 or later
 - [pandoc](https://pandoc.org)
 - Whatever a book's examples run on, such as `clickhouse`, or
-  Docker and `uv` for Harbor
+  Docker and [uv](https://docs.astral.sh/uv/) for Harbor, or uv for
+  Python books

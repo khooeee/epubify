@@ -22,7 +22,7 @@ ASCII = str.maketrans({
 _state = None
 
 
-def reset(path):
+def reset(path, book):
     global _state
     _install()
     if subprocess.run(["docker", "info"], capture_output=True).returncode:

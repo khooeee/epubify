@@ -18,7 +18,7 @@ ASCII = str.maketrans({"│": "|", "├": "|", "└": "`", "─": "-"})
 _state = None
 
 
-def reset(path):
+def reset(path, book):
     global _state
     shutil.rmtree(path, ignore_errors=True)
     path.mkdir(parents=True)
