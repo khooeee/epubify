@@ -1,6 +1,8 @@
 """Run a book's code examples and insert their real output.
 
-A fenced block in the runner's language runs in chapter order, so
+Chapters run in order and share one state directory. A runner that sets
+SNAPSHOT can resume from the last unchanged chapter; see cache.py.
+A fenced block in the runner's language runs in that same order, so
 later examples can use tables made by earlier ones. Classes on the
 fence change that:
 
@@ -19,28 +21,72 @@ import importlib
 import re
 import sys
 
+import cache
+
 FENCE = re.compile(r"^```(\{[^}\n]*\}|\w+)\n(.*?)^```\n", re.M | re.S)
 ATTR = re.compile(r'(\w+)="([^"]*)"')
 FLAGS = {"norun", "quiet", "error", "hide", "append"}
 
 
-def render_examples(book, cache):
-    """Write processed chapters to cache and return their paths."""
-    cache.mkdir(parents=True)
+def render_examples(book, cache_dir):
+    """Write processed chapters under cache_dir/rendered and return them."""
+    cache_dir.mkdir(parents=True, exist_ok=True)
     runner = None
     if book.runner:
         runner = importlib.import_module(f"runners.{book.runner}")
-        runner.reset(cache / "state", book)
+    return _render_book(book, cache_dir, runner)
+
+
+def _render_book(book, cache_dir, runner):
+    rendered = cache_dir / "rendered"
+    rendered.mkdir(parents=True, exist_ok=True)
+    state = cache_dir / "state"
+    snaps = cache_dir / "snaps"
+    chapters = list(book.chapters)
+    hashes = {c.name: cache.chapter_hash(c) for c in chapters}
+    token = cache.stamp(book, runner)
+    manifest = cache.load_manifest(cache_dir / "manifest.json")
+    start = 0
+    if _snapshots(runner):
+        start = cache.resume_at(
+            [c.name for c in chapters], hashes, manifest, token,
+            rendered, snaps)
+    if runner and start < len(chapters):
+        if start == 0:
+            runner.reset(state, book)
+        else:
+            cache.restore(snaps / f"{chapters[start - 1].name}.tar", state)
+            runner.resume(state, book)
+    done = []
+    if _snapshots(runner) and manifest and manifest.get("stamp") == token:
+        done = list(manifest.get("chapters") or [])[:start]
+    if _snapshots(runner) and start < len(chapters):
+        cache.save_manifest(cache_dir / "manifest.json", token, done)
     out = []
-    for chapter in book.chapters:
-        text = FENCE.sub(
-            lambda m: _render(m, runner, chapter.name,
-                              book.max_output_lines),
-            chapter.read_text())
-        path = cache / chapter.name
-        path.write_text(text)
+    for index, chapter in enumerate(chapters):
+        path = rendered / chapter.name
+        if index >= start:
+            text = FENCE.sub(
+                lambda m, name=chapter.name: _render(
+                    m, runner, name, book.max_output_lines),
+                chapter.read_text())
+            path.write_text(text)
+            if _snapshots(runner):
+                cache.snapshot(state, snaps / f"{chapter.name}.tar")
+                done.append({"name": chapter.name,
+                             "source": hashes[chapter.name]})
+                cache.save_manifest(cache_dir / "manifest.json", token, done)
         out.append(path)
+    names = {c.name for c in chapters}
+    cache.drop_unknown(rendered, names)
+    if _snapshots(runner):
+        cache.drop_unknown(snaps, {f"{name}.tar" for name in names})
     return out
+
+
+def _snapshots(runner):
+    return bool(runner and getattr(runner, "SNAPSHOT", False)
+                and hasattr(runner, "resume"))
 
 
 def _render(match, runner, where, max_lines):
@@ -77,5 +123,7 @@ def _run(runner, code, expect_error, where):
     ok, output = runner.run(code)
     if ok == expect_error:
         want = "an error" if expect_error else "success"
-        sys.exit(f"{where}: expected {want} from\n{code}\n{output}")
+        line = getattr(runner, "last_line", None)
+        at = f"{where}:{line}" if line else where
+        sys.exit(f"{at}: expected {want} from\n{code}\n{output}")
     return output

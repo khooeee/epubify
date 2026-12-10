@@ -11,7 +11,6 @@ a {
 
 h1 {
   margin-top: 0;
-  page-break-before: always;
 }
 
 h2, h3 {
@@ -32,7 +31,6 @@ pre {
   margin: 0.8em 0;
   padding: 0.5em;
   border-left: 3px solid #222;
-  page-break-inside: avoid;
 }
 
 pre.text {

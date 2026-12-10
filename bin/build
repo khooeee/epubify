@@ -2,7 +2,6 @@
 """Build books/<slug> into an EPUB: run its examples, then pandoc."""
 import argparse
 import pathlib
-import shutil
 import sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
@@ -37,7 +36,6 @@ def main():
         if problems:
             print("\n".join(problems))
             sys.exit(f"style problems: {len(problems)}")
-    shutil.rmtree(cache, ignore_errors=True)
     chapters = render_examples(book, cache)
     if args.check:
         print(f"ok: {len(chapters)} chapters checked")

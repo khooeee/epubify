@@ -26,6 +26,8 @@ class DraftTest(unittest.TestCase):
         self.run_gog = patch.start()
         self.addCleanup(patch.stop)
         self.run_gog.return_value.returncode = 0
+        self.run_gog.return_value.stdout = ""
+        self.run_gog.return_value.stderr = ""
 
     def draft(self):
         return draft(self.book, self.dist, self.env)
@@ -41,6 +43,7 @@ class DraftTest(unittest.TestCase):
         self.assertEqual(args[:4], ["gog", "gmail", "drafts", "create"])
         self.assertIn("--gmail-no-send", args)
         self.assertIn("--to=me@kindle.com", args)
+        self.assertIn("--subject=A, B v2", args)
         escaped = str(self.epub).replace(",", "\\,")
         self.assertIn(f"--attach={escaped}", args)
 
@@ -56,7 +59,10 @@ class DraftTest(unittest.TestCase):
 
     def test_reports_a_gog_failure(self):
         self.run_gog.return_value.returncode = 1
-        self.assert_stops("couldn't create the draft")
+        self.run_gog.return_value.stderr = "denied\n"
+        with mock.patch("sys.stderr") as err:
+            self.assert_stops("couldn't create the draft")
+        err.write.assert_any_call("denied\n")
 
 
 if __name__ == "__main__":

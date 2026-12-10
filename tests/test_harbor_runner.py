@@ -5,7 +5,7 @@ import unittest
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent / "lib"))
 
-from runners.harbor import tidy  # noqa: E402
+from runners.harbor import owned, tidy  # noqa: E402
 
 
 class TidyTest(unittest.TestCase):
@@ -26,6 +26,18 @@ class TidyTest(unittest.TestCase):
     def test_tables_keep_rows_only(self):
         raw = "┏━━┳━━┓\n┃ a┃ b┃\n\n│ 1│ 2│\n└──┴──┘\n"
         self.assertEqual(tidy(raw), "| a| b|\n| 1| 2|")
+
+
+class OwnedTest(unittest.TestCase):
+    def test_keeps_containers_from_this_state_directory(self):
+        root = pathlib.Path("/tmp/epubify-state")
+        rows = [
+            ("a", "/tmp/epubify-state/task/environment", ""),
+            ("b", "/tmp/other", "/tmp/epubify-state/task/compose.yaml"),
+            ("c", "/tmp/epubify-state-other/environment", ""),
+            ("d", "", ""),
+        ]
+        self.assertEqual(owned(rows, root), ["a", "b"])
 
 
 if __name__ == "__main__":
