@@ -2,7 +2,7 @@
 import subprocess
 
 
-def make_epub(book, chapters, styles, dist):
+def make_epub(book, chapters, cover, styles, dist):
     dist.mkdir(exist_ok=True)
     target = dist / book.filename
     meta = {
@@ -19,8 +19,7 @@ def make_epub(book, chapters, styles, dist):
     for key, value in meta.items():
         if value:
             args.append(f"--metadata={key}:{value}")
-    cover = book.root / "cover.png"
-    if cover.exists():
+    if cover:
         args.append(f"--epub-cover-image={cover}")
     subprocess.run(args + [str(c) for c in chapters], check=True)
     return target

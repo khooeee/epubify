@@ -1,0 +1,56 @@
+"""Draw a book's cover: its cover.svg art with the title set on top."""
+import html
+import subprocess
+import textwrap
+
+WIDTH = 1600
+MARGIN = 130
+CREAM = "#f6ecd2"
+FONT = "Iowan Old Style, Palatino, Georgia, serif"
+RENDERER = "resvg-py==0.5.0"
+RENDER = """
+import pathlib, sys, resvg_py
+art, png = map(pathlib.Path, sys.argv[1:])
+png.write_bytes(bytes(resvg_py.svg_to_bytes(svg_string=art.read_text())))
+"""
+
+
+def make_cover(book, cache):
+    """Return the path of the book's cover image, or None without art."""
+    ready = book.root / "cover.png"
+    if ready.exists():
+        return ready
+    art = book.root / "cover.svg"
+    if not art.exists():
+        return None
+    cache.mkdir(parents=True, exist_ok=True)
+    svg, png = cache / "cover.svg", cache / "cover.png"
+    body, _ = art.read_text().rsplit("</svg>", 1)
+    svg.write_text(f"{body}{_lettering(book)}</svg>\n")
+    subprocess.run(["uv", "run", "--no-project", "--quiet", "--with", RENDERER,
+                    "python", "-c", RENDER, str(svg), str(png)], check=True)
+    return png
+
+
+def _lettering(book):
+    """The title and subtitle at the top, the author at the bottom."""
+    title = textwrap.wrap(book.title, 9, break_long_words=False)
+    longest = max(map(len, title))
+    size = round(min(245, 540 / len(title),
+                     (WIDTH - 2 * MARGIN) / (0.54 * longest)))
+    y, out = 130, []
+    for line in title:
+        y += round(size * 0.94)
+        out.append(_text(line, y, size, 'font-weight="bold"'))
+    y += 30
+    for line in textwrap.wrap(book.subtitle, 40):
+        y += 84
+        out.append(_text(line, y, 66, 'font-style="italic"'))
+    out.append(_text(book.author.upper(), 2460, 52, 'letter-spacing="10"'))
+    return "\n".join(out)
+
+
+def _text(line, y, size, extra):
+    return (f'<text x="{MARGIN}" y="{y}" font-family="{FONT}" '
+            f'font-size="{size}" fill="{CREAM}" {extra}>'
+            f"{html.escape(line)}</text>")

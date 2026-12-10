@@ -9,6 +9,7 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "lib"))
 
 from book import Book  # noqa: E402
+from cover import make_cover  # noqa: E402
 from epub import make_epub  # noqa: E402
 from examples import render_examples  # noqa: E402
 from lint import lint  # noqa: E402
@@ -19,24 +20,30 @@ def main():
     parser.add_argument("slug", help="folder name under books/")
     parser.add_argument("--check", action="store_true",
                         help="run the examples without building")
+    parser.add_argument("--cover", action="store_true",
+                        help="draw the cover without building")
     parser.add_argument("--no-lint", action="store_true",
                         help="skip the style check")
     args = parser.parse_args()
 
     book = Book.load(ROOT / "books" / args.slug)
+    cache = ROOT / ".cache" / args.slug
+    if args.cover:
+        print(f"drew {make_cover(book, cache)}")
+        return
     if not args.no_lint:
         problems = lint(book)
         if problems:
             print("\n".join(problems))
             sys.exit(f"style problems: {len(problems)}")
-    cache = ROOT / ".cache" / args.slug
     shutil.rmtree(cache, ignore_errors=True)
     chapters = render_examples(book, cache)
     if args.check:
         print(f"ok: {len(chapters)} chapters checked")
         return
 
-    epub = make_epub(book, chapters, ROOT / "styles", ROOT / "dist")
+    cover = make_cover(book, cache)
+    epub = make_epub(book, chapters, cover, ROOT / "styles", ROOT / "dist")
     print(f"built {epub}")
 
 

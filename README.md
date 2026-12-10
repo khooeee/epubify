@@ -3,8 +3,8 @@
 Books I write with an agent, and the skill that makes them the way I like.
 
 Each book is Markdown in `books/<slug>/`. The build runs every code
-example against the real tool, puts the actual output in the book, and
-turns it into an EPUB for my e-reader.
+example against the real tool, puts the actual output in the book, draws
+its cover, and turns it into an EPUB for my e-reader.
 
 ## Use
 
@@ -62,10 +62,10 @@ from Gmail yourself. To set it up:
 
 - Python 3.11 or later
 - [pandoc](https://pandoc.org)
+- [uv](https://docs.astral.sh/uv/), to draw covers
 - [gog](https://github.com/openclaw/gogcli), only to send to Kindle
 - Whatever a book's examples run on, such as `clickhouse`, or
-  Docker and [uv](https://docs.astral.sh/uv/) for Harbor, or uv for
-  Python books
+  Docker for Harbor
 
 ## License
 

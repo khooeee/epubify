@@ -18,8 +18,11 @@ license, so text pasted from them can't go in an MIT book. Keep them to
 facts. The `docs/` folder in the ClickHouse repo has this license too,
 not Apache.
 
-The sample data is synthetic and made by the book. There are no images,
-fonts or cover.
+The sample data is synthetic and made by the book.
+
+The cover art is original. Its lettering is drawn into the image with
+Iowan Old Style, a macOS font; the book includes no font files.
+There are no other images.
 
 ## Names
 
@@ -35,6 +38,10 @@ ClickHouse's [trademark policy](https://clickhouse.com/legal/trademark-policy)
 "Learn ClickHouse" names the book's subject, so it is probably fine,
 but the policy doesn't say so.
 
+The cover shows a house of windows with one column lit yellow.
+ClickHouse's logo is four yellow bars and a small block; the cover
+doesn't copy it.
+
 ## Wording overlap
 
 `bin/overlap` against the docs in `ClickHouse/ClickHouse` (`30a2e384`)
@@ -48,6 +55,8 @@ No copied passages.
 
 ## Not checked
 
+- Whether the macOS license allows Iowan Old Style on a published
+  cover.
 - ClickHouse's blog, talks and third-party books.
 - Whether the trademark owner objects to the title.
 
