@@ -42,7 +42,7 @@ class CoverTest(unittest.TestCase):
         svg = (self.cache / "cover.svg").read_text()
         self.assertEqual(svg.count("</svg>"), 1)
         order = [svg.index(text) for text in
-                 ("<rect/>", ">Learn R &amp;<", ">D<",
+                 ("<rect/>", ">BEDTIME SERIES<", ">Learn R &amp;<", ">D<",
                   ">From &lt;zero&gt;<", ">ANN LEE<", "</svg>")]
         self.assertEqual(order, sorted(order))
 

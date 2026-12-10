@@ -5,9 +5,8 @@ called Stim. You don't need to know any quantum physics. You don't
 need linear algebra. You need to be curious about how a machine made
 of very fragile parts can still compute something reliably.
 
-It is written to be read away from a screen, before bed. Each chapter
-explains one idea in plain words. The code is there to show the idea,
-not for you to type. Every example is short, and its output is real.
+The code is there to show the idea, not for you to type. Every example
+is short, and its output is real.
 
 ## What you will build {.unnumbered}
 

@@ -7,7 +7,6 @@ idea before code, plain words) stay human-only.
 import json
 import re
 
-# Floor fits the shipped ClickHouse chapters (shortest: 678 words).
 MIN_WORDS = 600
 MAX_WORDS = 2500
 MAX_CODE_WIDTH = 64

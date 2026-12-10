@@ -78,13 +78,13 @@ cache dashboard queries, or reduce polling frequency.
 Not an error message, but the most common surprise:
 
 - **Duplicates in `ReplacingMergeTree`** — merges haven't happened.
-  Use `FINAL` or `argMax` (chapter 7).
+  Use `FINAL` or `argMax` (chapter 10).
 - **Wrong sums from `SummingMergeTree` or a view** — re-aggregate when
-  reading (chapter 8).
+  reading (chapters 10 and 11).
 - **Zeros instead of `NULL` after a `LEFT JOIN`** — set
-  `join_use_nulls = 1` (chapter 6).
+  `join_use_nulls = 1` (chapter 8).
 - **Times off by hours** — set time zones explicitly on `DateTime`
   columns (chapter 3).
 - **`rand()` or `generateUUIDv4()` repeated in one row** — identical
-  expressions are computed once; pass different dummy arguments
-  (chapter 3).
+  expressions are computed once, so pass each a different dummy
+  argument: `rand(1)`, `rand(2)`.

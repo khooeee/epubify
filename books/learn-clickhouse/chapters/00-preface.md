@@ -1,51 +1,46 @@
 # Preface {.unnumbered}
 
-This book teaches ClickHouse from zero to production-ready. It is
-written for engineers who know SQL and want to understand *why*
-ClickHouse is fast, how to model data for it, and how to avoid the
-mistakes that make it slow.
+ClickHouse is a database for big questions. It can add up a billion
+rows in about the time it takes to turn a page. This book explains how
+it does that, and what it asks of you in return.
+
+You only need a little SQL, enough to read a `SELECT` with a
+`GROUP BY`. You don't need to have run a database before.
+
+## The shop {.unnumbered}
+
+The whole book follows one small online shop. It sells things for a
+good night's sleep: pillows, blankets, lamps, clocks, socks and tea.
+
+Whenever somebody looks at a page, searches, fills a basket or buys
+something, the shop writes down one row. By chapter 2 there are a
+million of them. The questions get harder as the book goes on, and the
+shop gets bigger.
+
+The shop isn't real, and neither are its customers. One of them,
+customer 7, will turn up often. They tend to visit at night.
 
 ## How the book is organised {.unnumbered}
 
-1. **Foundations** (chapters 1–4): what ClickHouse is, how to run it,
-   its type system, and the MergeTree engine that everything else is
-   built on.
-2. **Working with data** (chapters 5–10): ClickHouse SQL, joins and
-   dictionaries, specialised engines, materialized views, ingestion,
-   and changing data after it lands.
-3. **Running it well** (chapters 11–13): performance tuning, scaling
-   and operations, and newer features such as JSON, full-text and
-   vector search.
+1. **How it works** (chapters 1–5): columns, types, parts, and the
+   index that makes everything fast.
+2. **Asking questions** (chapters 6–8): counting, following people
+   through time, and joining tables.
+3. **Keeping data in order** (chapters 9–12): loading it, tidying it,
+   preparing answers early, and changing your mind.
+4. **Growing up** (chapters 13–16): making slow things fast, using
+   many machines, staying safe, and handling messier data.
 
-Each chapter ends with a short summary and exercises. Answers are in
-Appendix B.
+Each chapter ends with a summary and a few questions to think about.
+The answers are in Appendix B.
 
-## Following along {.unnumbered}
+## Versions {.unnumbered}
 
-Every runnable example was tested against **ClickHouse 26.11** using
-`clickhouse local`. You need nothing more than a laptop. Chapter 2
-shows how to install ClickHouse and build the sample dataset used
-throughout the book: one million synthetic web-analytics events and
-fifty thousand users.
+Every result in this book is real. The examples were run on
+**ClickHouse 26.11** when the book was built, and the output was
+copied straight in. A few examples need several servers, or somebody
+else's storage. Those show code with no output.
 
-The dataset is generated with hash functions rather than random
-numbers, so your results will match the ones printed here.
-
-Code is shown like this, followed by its real output:
-
-```sql
-SELECT 'hello, ClickHouse' AS greeting;
-```
-
-Some examples need a cluster, cloud storage or Kafka. Those are
-marked *illustrative*, have no output, and are not meant to run on
-a laptop.
-
-## A note on versions {.unnumbered}
-
-ClickHouse ships a release every month and moves quickly. Core
-concepts — columnar storage, MergeTree, sorting keys, materialized
-views — have been stable for years. Newer features (the JSON type,
-lightweight updates, text and vector indexes) change faster. When a
-detail matters, check `SELECT version()` and the official docs at
-<https://clickhouse.com/docs>.
+ClickHouse releases a new version every month. The ideas in the first
+half of this book have been steady for years. Newer features, mostly
+in chapters 12 and 16, change faster.

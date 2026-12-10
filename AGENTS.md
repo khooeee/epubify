@@ -6,6 +6,7 @@ A collection of books written as Markdown and built into EPUBs.
 
 - `books/<slug>/` — one book: `book.toml` settings, `cover.svg` art,
   `chapters/*.md`, and `LICENSES.md`, the license check done on it.
+- `books/bedtime-series.md` — the page that opens every book.
 - `bin/build` — builds a book into `dist/`.
 - `bin/send` — drafts an email to the user's Kindle with a book attached.
 - `bin/overlap` — compares a book's wording with its sources.
@@ -18,7 +19,7 @@ A collection of books written as Markdown and built into EPUBs.
 - `lib/runners/` — one runner per tool: `clickhouse.py`, `harbor.py`
   for shell examples against a pinned Harbor and Docker, and
   `python.py` with its `python_worker.py` subprocess.
-- `lib/cover.py` — sets the title on the art and renders the cover.
+- `lib/cover.py` — sets the lettering on the art and renders the cover.
 - `lib/epub.py` — calls pandoc.
 - `styles/kindle.css` — the stylesheet for every book.
 - `.agents/skills/make-epub/` — how to write a book the way the user

@@ -69,7 +69,9 @@ The user's taste in books. When they say how they want books, add it here.
 3. Outline the chapters. Name files so they sort in reading order in
    `books/<slug>/chapters/`: `00-preface.md`, `01-...md`, then
    appendices as `90-...md`. Each file starts with one `#` heading.
-   Mark the preface and appendices `{.unnumbered}`.
+   Mark the preface and appendices `{.unnumbered}`. The build puts
+   `books/bedtime-series.md` before the preface, so the preface needn't
+   explain the series.
 4. Check facts that change between versions against current docs
    before writing them. Prefer stable concepts over version trivia.
 5. Write each chapter. Keep it to one idea, with the settings above.
@@ -123,10 +125,10 @@ stable.
 
 ## Cover
 
-Each book has cover art in `books/<slug>/cover.svg`. The build sets the
-title, subtitle and author from `book.toml` on top and renders it.
-`bin/build <slug> --cover` draws only the cover; look at the image and
-fix it until it's good.
+Each book has cover art in `books/<slug>/cover.svg`. The build sets
+"Bedtime Series" on top, with the title, subtitle and author from
+`book.toml`, and renders it. `bin/build <slug> --cover` draws only the
+cover; look at the image and fix it until it's good.
 
 - The covers are one bedtime series: a flat night scene with stars, a
   crescent moon and one strong sky color no other book uses.

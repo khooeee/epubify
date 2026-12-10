@@ -5,6 +5,7 @@ import textwrap
 
 WIDTH = 1600
 MARGIN = 130
+SERIES = "Bedtime Series"
 CREAM = "#f6ecd2"
 FONT = "Iowan Old Style, Palatino, Georgia, serif"
 RENDERER = "resvg-py==0.5.0"
@@ -33,12 +34,12 @@ def make_cover(book, cache):
 
 
 def _lettering(book):
-    """The title and subtitle at the top, the author at the bottom."""
+    """The series, title and subtitle at the top, the author below."""
     title = textwrap.wrap(book.title, 9, break_long_words=False)
     longest = max(map(len, title))
     size = round(min(245, 540 / len(title),
                      (WIDTH - 2 * MARGIN) / (0.54 * longest)))
-    y, out = 130, []
+    y, out = 210, [_small_capitals(SERIES, 190)]
     for line in title:
         y += round(size * 0.94)
         out.append(_text(line, y, size, 'font-weight="bold"'))
@@ -46,8 +47,12 @@ def _lettering(book):
     for line in textwrap.wrap(book.subtitle, 40):
         y += 84
         out.append(_text(line, y, 66, 'font-style="italic"'))
-    out.append(_text(book.author.upper(), 2460, 52, 'letter-spacing="10"'))
+    out.append(_small_capitals(book.author, 2460))
     return "\n".join(out)
+
+
+def _small_capitals(line, y):
+    return _text(line.upper(), y, 52, 'letter-spacing="10"')
 
 
 def _text(line, y, size, extra):

@@ -1,6 +1,6 @@
 # License check: Learn ClickHouse
 
-Checked 2026-12-09, version 2. Not legal advice.
+Checked 2026-12-09, version 3. Not legal advice.
 
 **Verdict:** no issues found for personal use. To publish, add the
 trademark notice below.
@@ -44,11 +44,11 @@ doesn't copy it.
 
 ## Wording overlap
 
-`bin/overlap` against the docs in `ClickHouse/ClickHouse` (`30a2e384`)
-and `ClickHouse/clickhouse-docs` (`8903628`), 30,386 files:
+`bin/overlap` against the docs in `ClickHouse/ClickHouse` (`33e164b0`)
+and `ClickHouse/clickhouse-docs` (`8903628`), 38,626 files:
 
-- 18 runs of 9 or more identical words. The longest is 13. Most are
-  SQL; the rest are stock phrases and one server error message.
+- 6 runs of 9 or more identical words. The longest is 10. All are SQL,
+  except one server error message.
 - No sentences at least 60% alike.
 
 No copied passages.

@@ -6,6 +6,7 @@ import shutil
 import sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
+SERIES_PAGE = ROOT / "books" / "bedtime-series.md"
 sys.path.insert(0, str(ROOT / "lib"))
 
 from book import Book  # noqa: E402
@@ -43,7 +44,8 @@ def main():
         return
 
     cover = make_cover(book, cache)
-    epub = make_epub(book, chapters, cover, ROOT / "styles", ROOT / "dist")
+    epub = make_epub(book, [SERIES_PAGE, *chapters], cover,
+                     ROOT / "styles", ROOT / "dist")
     print(f"built {epub}")
 
 
