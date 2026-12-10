@@ -86,6 +86,11 @@ classes change that:
 - ` ```{.sql .hide} ` runs setup without showing the code or output.
   Use it for anything the reader doesn't need to read.
 - ` ```{.sql .error} ` must fail; the book shows the error message.
+- ` ```{.toml file="path"} ` writes the code to that path in the shared
+  state, shows the path above the code, and runs nothing. Add
+  `.append` to add to the file instead, so a long file can be shown
+  in short blocks. Use it for any file the reader creates, in any
+  language. Needs a runner with `write`.
 
 Other languages, such as `bash` or `toml`, never run. Keep results
 short: limit rows and columns so they fit a small screen.
@@ -106,7 +111,11 @@ to anything random.
 
 A topic with no runner gets one in `lib/runners/<name>.py`. It needs
 `LANGUAGE`, `reset(path, book)`, and `run(code)` returning
-`(ok, text)`.
+`(ok, text)`. Add `write(name, text, append=False)` to support `file=`
+blocks. A runner for a command-line tool can use `console` as its
+language, as `harbor.py` does: each block runs as a shell script in
+the state folder, and the runner masks IDs and timings so output stays
+stable.
 
 ## Revising a book
 

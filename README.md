@@ -24,6 +24,10 @@ The EPUB lands in `dist/`.
 
 - **Learn ClickHouse** (`learn-clickhouse`) — from first query to
   production, tested on ClickHouse 26.11.
+- **Learn Harbor** (`learn-harbor`) — evaluating AI agents in
+  sandboxes, from first task to your own benchmark, tested on Harbor
+  0.28.0. Its examples need Docker running and `uv`; the build
+  installs its own pinned Harbor.
 - **Learn Stim** (`learn-stim`) — quantum error correction from zero,
   tested on Stim 1.16.0.
 
@@ -32,4 +36,5 @@ The EPUB lands in `dist/`.
 - Python 3.11 or later
 - [pandoc](https://pandoc.org)
 - Whatever a book's examples run on, such as `clickhouse`, or
-  [uv](https://docs.astral.sh/uv/) for Python books
+  Docker and [uv](https://docs.astral.sh/uv/) for Harbor, or uv for
+  Python books
