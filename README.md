@@ -66,3 +66,7 @@ from Gmail yourself. To set it up:
 - Whatever a book's examples run on, such as `clickhouse`, or
   Docker and [uv](https://docs.astral.sh/uv/) for Harbor, or uv for
   Python books
+
+## License
+
+[MIT](LICENSE)
