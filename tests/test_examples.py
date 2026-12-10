@@ -19,6 +19,9 @@ class FakeRunner:
         self.ran.append(code)
         return True, self.output
 
+    def write(self, name, text, append=False):
+        self.ran.append((name, text, append))
+
 
 def render(text, runner, max_lines=10):
     return FENCE.sub(lambda m: _render(m, runner, "x.md", max_lines), text)
@@ -46,6 +49,21 @@ class RenderTest(unittest.TestCase):
         runner = FakeRunner("1")
         text = "```{.sql .quiet}\nSELECT 1\n```\n"
         self.assertEqual(render(text, runner), text)
+
+
+class FileTest(unittest.TestCase):
+    def test_file_block_writes_and_shows_path(self):
+        runner = FakeRunner("")
+        text = '```{.toml file="a/task.toml"}\nx = 1\n```\n'
+        out = render(text, runner)
+        self.assertEqual(runner.ran, [("a/task.toml", "x = 1\n", False)])
+        self.assertEqual(out, "`a/task.toml`\n\n```toml\nx = 1\n```\n")
+
+    def test_hidden_append(self):
+        runner = FakeRunner("")
+        text = '```{.bash .hide .append file="t.sh"}\necho\n```\n'
+        self.assertEqual(render(text, runner), "")
+        self.assertEqual(runner.ran, [("t.sh", "echo\n", True)])
 
 
 if __name__ == "__main__":

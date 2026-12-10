@@ -9,6 +9,10 @@ fence change that:
     .error  it must fail; show the error message
     .hide   run it, show neither code nor output
 
+A block of any language with file="path" writes its code to that path
+in the runner's working folder, then shows the path above the code.
+Add .append to add to the file instead of replacing it.
+
 Output longer than the book's max_output_lines is cut short.
 """
 import importlib
@@ -16,6 +20,8 @@ import re
 import sys
 
 FENCE = re.compile(r"^```(\{[^}\n]*\}|\w+)\n(.*?)^```\n", re.M | re.S)
+ATTR = re.compile(r'(\w+)="([^"]*)"')
+FLAGS = {"norun", "quiet", "error", "hide", "append"}
 
 
 def render_examples(book, cache):
@@ -39,7 +45,10 @@ def render_examples(book, cache):
 
 def _render(match, runner, where, max_lines):
     block, fence, code = match.group(0), match.group(1), match.group(2)
-    classes = fence.strip("{}").replace(".", " ").split()
+    attrs = dict(ATTR.findall(fence))
+    classes = ATTR.sub("", fence).strip("{}").replace(".", " ").split()
+    if "file" in attrs:
+        return _write(runner, attrs["file"], code, classes, where)
     output = ""
     if runner and runner.LANGUAGE in classes and "norun" not in classes:
         output = _run(runner, code, "error" in classes, where)
@@ -52,6 +61,16 @@ def _render(match, runner, where, max_lines):
         lines = lines[:max_lines] + ["..."]
     shown = f"```{runner.LANGUAGE}\n{code}```\n"
     return shown + "\n```text\n" + "\n".join(lines) + "\n```\n"
+
+
+def _write(runner, name, code, classes, where):
+    if not hasattr(runner, "write"):
+        sys.exit(f"{where}: this book's runner can't write {name}")
+    runner.write(name, code, append="append" in classes)
+    if "hide" in classes:
+        return ""
+    language = next((c for c in classes if c not in FLAGS), "text")
+    return f"`{name}`\n\n```{language}\n{code}```\n"
 
 
 def _run(runner, code, expect_error, where):
