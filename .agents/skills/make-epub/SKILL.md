@@ -44,6 +44,26 @@ The user's taste in books. When they say how they want books, add it here.
 - Short sentences and plain words. No filler.
 - Every runnable example is tested. Never hand-write output.
 - Say which version of the tool the book was tested against.
+- The book is read on a grayscale e-ink screen, at best. A phone may
+  show the cover in color. The pages themselves have no color to use.
+
+## The screen
+
+E-ink has few gray steps and weak midtones, and the page may invert
+to a dark ground. What holds up is near-black on the page color.
+
+- Hue never tells two things apart. Name them, or separate them by
+  position, shape, or a pattern such as solid, dotted, or hatched.
+  Leave cells, words, and status marks uncolored.
+- Code is plain monospace. The build turns highlighting off, because
+  token colors vanish and leave noisy spans. A solid bar in the
+  margin marks code; a dotted bar marks its output.
+- A figure is black line art: thick strokes, labels in words, and
+  large gaps in lightness. Fills that differ only in hue become one
+  gray. No gradient, no color key, no thin gray type.
+- A link is the text color, and underlined. Underline is the signal.
+- Leave the background the color of the page. A tint is dropped by
+  Kindle's conversion and by an inverted page.
 
 ## New book
 
@@ -121,7 +141,8 @@ A topic with no runner gets one in `lib/runners/<name>.py`. It needs
 blocks. A runner for a command-line tool can use `console` as its
 language, as `harbor.py` does: each block runs as a shell script in
 the state folder, and the runner masks IDs and timings so output stays
-stable.
+stable. Output is plain text: turn the tool's own color off, set
+`NO_COLOR=1`, and strip any ANSI that still comes through.
 
 ## Cover
 
@@ -131,14 +152,17 @@ Each book has cover art in `books/<slug>/cover.svg`. The build sets
 cover; look at the image and fix it until it's good.
 
 - The covers are one bedtime series: a flat night scene with stars, a
-  crescent moon and one strong sky color no other book uses.
+  crescent moon, and one strong sky color no other book uses. That
+  color only separates the books in a color library. On the device
+  the cover is gray.
 - Turn the book's central idea into one playful picture. ClickHouse is
   a house of columns with one column lit; Stim's surface code is a
   quilt being mended.
 - The canvas is 1600×2560. Keep the top 900 and bottom 200 dark and
-  nearly empty for the lettering.
-- Put light against dark, so it still reads in gray on an e-ink
-  screen and as a small thumbnail.
+  nearly empty for the lettering. Lettering is light on that dark band.
+- Draw light forms on a dark ground, with a clear gap in lightness
+  between them, so the picture still reads as a small thumbnail. A
+  form that is only a different hue disappears.
 - Draw no words; the build adds them.
 - Draw everything yourself. Look up the logo of the tool, and of any
   other product with its name, and stay clear of both.

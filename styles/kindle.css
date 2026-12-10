@@ -1,6 +1,12 @@
-/* Plain styles that hold up on e-ink and in Apple Books. */
+/* Grayscale e-ink, at best. Hue carries nothing, mid-gray washes out,
+   and a background tint dies when the page inverts. */
 body {
   line-height: 1.45;
+}
+
+a {
+  color: inherit;
+  text-decoration: underline;
 }
 
 h1 {
@@ -25,12 +31,12 @@ pre {
   white-space: pre-wrap;
   margin: 0.8em 0;
   padding: 0.5em;
-  border-left: 3px solid #999;
+  border-left: 3px solid #222;
   page-break-inside: avoid;
 }
 
-pre.text, div.sourceCode + pre {
-  border-left: 3px dotted #999;
+pre.text {
+  border-left: 3px dotted #222;
 }
 
 table {
@@ -39,7 +45,7 @@ table {
 }
 
 th, td {
-  border: 1px solid #999;
+  border: 1px solid #222;
   padding: 0.25em 0.5em;
   text-align: left;
 }
@@ -47,4 +53,9 @@ th, td {
 blockquote {
   margin: 1em 1.5em;
   font-style: italic;
+}
+
+img {
+  max-width: 100%;
+  filter: grayscale(1);
 }

@@ -1,4 +1,8 @@
-"""Turn processed chapters into an EPUB with pandoc."""
+"""Turn processed chapters into an EPUB with pandoc.
+
+The reader is a grayscale e-ink screen at best, so code stays
+uncolored. Token colors would vanish there and leave noisy spans.
+"""
 import subprocess
 
 
@@ -13,6 +17,7 @@ def make_epub(book, chapters, cover, styles, dist):
         "description": book.description,
     }
     args = ["pandoc", "--from=markdown", "--to=epub3",
+            "--syntax-highlighting=none",
             f"--css={styles / 'kindle.css'}",
             "--toc", "--toc-depth=2", "--split-level=1",
             "--number-sections", "-o", str(target)]
