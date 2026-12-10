@@ -4,13 +4,16 @@ A collection of books written as Markdown and built into EPUBs.
 
 ## Code map
 
-- `books/<slug>/` — one book: `book.toml` settings and `chapters/*.md`.
+- `books/<slug>/` — one book: `book.toml` settings, `chapters/*.md`,
+  and `LICENSES.md`, the license check done on it.
 - `bin/build` — builds a book into `dist/`.
 - `bin/send` — drafts an email to the user's Kindle with a book attached.
+- `bin/overlap` — compares a book's wording with its sources.
 - `lib/book.py` — reads `book.toml`.
 - `lib/kindle.py` — makes that draft with `gog`.
 - `lib/env.py` — reads the Kindle address from the user's `.env`.
 - `lib/lint.py` — checks the skill's style rules.
+- `lib/overlap.py` — finds the shared wording for `bin/overlap`.
 - `lib/examples.py` — runs code blocks and inserts their output.
 - `lib/runners/` — one runner per tool: `clickhouse.py`, `harbor.py`
   for shell examples against a pinned Harbor and Docker, and

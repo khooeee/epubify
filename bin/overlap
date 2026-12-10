@@ -1,0 +1,45 @@
+#!/usr/bin/env python3
+"""Show wording books/<slug> shares with its sources.
+
+Pass the upstream docs, blogs or papers as files or folders.
+"""
+import argparse
+import pathlib
+import sys
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / "lib"))
+
+from book import Book  # noqa: E402
+from overlap import RUN, SIMILAR, find_overlap  # noqa: E402
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("slug", help="folder name under books/")
+    parser.add_argument("source", nargs="+", type=pathlib.Path)
+    parser.add_argument("--top", type=int, default=20,
+                        help="matches to print from each list")
+    args = parser.parse_args()
+    missing = [str(s) for s in args.source if not s.exists()]
+    if missing:
+        sys.exit(f"no such source: {', '.join(missing)}")
+
+    book = Book.load(ROOT / "books" / args.slug)
+    count, runs, similar = find_overlap(book, args.source)
+    if not count:
+        sys.exit("no readable files in those sources")
+    print(f"compared with {count} source files")
+    show(f"{len(runs)} runs of {RUN} or more identical words", runs[:args.top])
+    show(f"{len(similar)} sentences at least {SIMILAR:.0%} alike",
+         similar[:args.top])
+
+
+def show(title, matches):
+    print(f"\n{title}")
+    for m in matches:
+        print(f"  {m.size} {m.chapter}: {m.text}\n      {m.source}")
+
+
+if __name__ == "__main__":
+    main()
