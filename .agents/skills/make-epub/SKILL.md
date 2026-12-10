@@ -64,15 +64,18 @@ The user's taste in books. When they say how they want books, add it here.
    `packages = ["stim==1.16.0"]`, and can pick a version with
    `python = "3.14"` when a library lacks wheels for newer ones.
 
-2. Outline the chapters before writing. Name files so they sort in
-   reading order in `books/<slug>/chapters/`: `00-preface.md`,
-   `01-...md`, then appendices as `90-...md`. Each file starts with one
-   `#` heading. Mark the preface and appendices `{.unnumbered}`.
-3. Check facts that change between versions against current docs
+2. Start the license check below. Settle the title and which sources
+   are safe before writing anything.
+3. Outline the chapters. Name files so they sort in reading order in
+   `books/<slug>/chapters/`: `00-preface.md`, `01-...md`, then
+   appendices as `90-...md`. Each file starts with one `#` heading.
+   Mark the preface and appendices `{.unnumbered}`.
+4. Check facts that change between versions against current docs
    before writing them. Prefer stable concepts over version trivia.
-4. Write each chapter. Keep it to one idea, with the settings above.
-5. Build and fix every failing example and style violation. Then
-   report the EPUB's path.
+5. Write each chapter. Keep it to one idea, with the settings above.
+6. Build and fix every failing example and style violation.
+7. Finish the license check. Then report the EPUB's path and anything
+   the check left open.
 
 ## Code examples
 
@@ -116,6 +119,66 @@ blocks. A runner for a command-line tool can use `console` as its
 language, as `harbor.py` does: each block runs as a shell script in
 the state folder, and the runner masks IDs and timings so output stays
 stable.
+
+## License check
+
+Every book has a `books/<slug>/LICENSES.md` saying what was checked.
+Copy the shape of an existing one: verdict, sources, names, wording
+overlap, not checked, before publishing.
+
+Before writing:
+
+1. List what the book will draw on: the tool, its docs, blogs, papers,
+   other books. Open each one's actual license. Docs often differ from
+   the code: ClickHouse's code is Apache 2.0, but its docs are
+   CC BY-NC-SA.
+2. Read the owner's trademark policy, if there is one, and check the
+   title against it. Check for other products with the same name. If a
+   policy rules the title out, ask the user before writing.
+3. Start `LICENSES.md` with the sources, links and date.
+
+While writing:
+
+- Use sources for facts. Write the words, examples and data yourself,
+  whatever the license. Facts and commands are free to use; wording is
+  not.
+- The books are MIT licensed, like the rest of the repo. Anything
+  copied in, such as a figure or dataset, needs a license that allows
+  that, which rules out non-commercial and share-alike ones. Follow its
+  terms, record it, and credit it in the book.
+- No logos. No image, font or dataset without a recorded license.
+
+Before reporting the book done:
+
+1. Download the sources into a temporary folder and run
+   `bin/overlap <slug> <source>...`. Read every match. Code, commands
+   and stock phrases are fine; rewrite any copied prose and run it
+   again.
+2. Finish `LICENSES.md` with the result. Say what you could not check
+   or open. A page that failed to load is "not checked", never "no
+   restriction found".
+
+Redo the parts that changed when a revision adds a source, changes the
+title, or the user plans to publish.
+
+### Before publishing
+
+Publishing includes making this repo public. When the user wants to
+publish or sell a book, follow the "Before publishing" list in its
+`LICENSES.md`, and tell them:
+
+- **KDP:** Amazon requires disclosing AI-generated text, even if it
+  was heavily edited ([content
+  guidelines](https://kdp.amazon.com/en_US/help/topic/G200672390)).
+- **Copyright:** the US Copyright Office says purely AI-generated
+  text isn't protected and prompts alone aren't enough, so others may
+  be able to copy the book ([Part 2
+  report](https://www.copyright.gov/ai/Copyright-and-Artificial-Intelligence-Part-2-Copyrightability-Report.pdf)).
+  Registering one means disclosing the AI text.
+- **License:** MIT lets anyone copy, change and resell the book, as
+  long as they keep the notice. The EPUB doesn't carry that notice yet.
+
+This is diligence, not legal advice. Say so.
 
 ## Send to Kindle
 
