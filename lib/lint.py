@@ -1,11 +1,14 @@
 """Check a book against the make-epub skill's machine-checkable rules.
 
 File names and order, headings, chapter length, code block length and
-width, chapter endings, and the answers appendix. Taste rules (one running example,
-idea before code, plain words) stay human-only.
+width, fences the build would skip, chapter endings, and the answers
+appendix. Taste rules (one running example, idea before code, plain
+words) stay human-only.
 """
 import json
 import re
+
+from examples import FENCE
 
 MIN_WORDS = 600
 MAX_WORDS = 2500
@@ -15,6 +18,9 @@ NAME = re.compile(r"^(\d{2})-[a-z0-9-]+\.md$")
 WORD = re.compile(r"\w[\w'-]*")
 BULLET = re.compile(r"\s*[-*]\s+\S")
 ITEM = re.compile(r"(?:[-*]|\d+[.)])\s+\S")  # top level only
+# A fence that isn't three backticks at the left margin: indented, in a
+# list or quote, or made of tildes.
+ODD_FENCE = re.compile(r"(?:[\s>*+-]|\d+[.)])*(?:```|~~~)")
 
 
 def lint(book):
@@ -43,10 +49,12 @@ def _lint_file(path, max_lines):
         return [f"{path.name}:1: name it NN-slug.md so chapters sort in order"]
     number = _number(path.name)
     kind = "preface" if number == 0 else "appendix" if number >= 90 else "chapter"
-    prose, blocks, opener = _split(path.read_text().splitlines())
+    text = path.read_text()
+    prose, blocks, opener = _split(text.splitlines())
     out = []
     if opener is not None:
         out.append(f"{path.name}:{opener}: fenced block never closes")
+    out.extend(_lint_fences(path.name, text, prose, blocks))
     out.extend(_lint_head(path.name, prose, kind))
     if kind == "chapter":
         out.extend(_lint_words(path.name, prose))
@@ -80,6 +88,26 @@ def _split(lines):
         else:
             block[2].append((number, line))
     return prose, blocks, block[0] if block else None
+
+
+def _lint_fences(name, text, prose, blocks):
+    """Report fenced blocks that examples.FENCE misses, so never run."""
+    out = []
+    for number, line in prose:
+        if ODD_FENCE.match(line):
+            out.append(f"{name}:{number}: start the fence with ``` "
+                       "at the left margin, or it won't run")
+    lines = text.splitlines(keepends=True)
+    for opener, _, code in blocks:
+        closer = opener + len(code) + 1
+        block = lines[opener - 1:closer]
+        if block[-1] != "```\n":
+            out.append(f"{name}:{closer}: close the block with just ``` "
+                       "and a newline, or it won't run")
+        elif block[0] != "```\n" and not FENCE.fullmatch("".join(block)):
+            out.append(f"{name}:{opener}: open the block with ```lang "
+                       "or ```{.lang}, no spaces around it, or it won't run")
+    return out
 
 
 def _lint_head(name, prose, kind):

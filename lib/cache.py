@@ -16,12 +16,29 @@ import shutil
 import sys
 import tarfile
 
+LIB = pathlib.Path(__file__).resolve().parent
+
 
 def stamp(book, runner):
     """A token that changes when rerunning would change the results."""
     version = getattr(runner, "VERSION", "") if runner else ""
     return "|".join([book.runner, book.python, ",".join(book.packages),
-                     str(book.max_output_lines), str(version)])
+                     str(book.max_output_lines), str(version),
+                     _code_hash(book.runner)])
+
+
+def _code_hash(runner_name):
+    """Hash the code that runs this book's examples and tidies output.
+
+    Only this book's runner counts, along with any helper that shares
+    its prefix, as python_worker.py does. Editing one runner shouldn't
+    cost another runner's book a full rerun.
+    """
+    runners = sorted((LIB / "runners").glob(f"{runner_name}*.py"))
+    digest = hashlib.sha256()
+    for path in [LIB / "cache.py", LIB / "examples.py", *runners]:
+        digest.update(path.read_bytes())
+    return digest.hexdigest()
 
 
 def chapter_hash(path):

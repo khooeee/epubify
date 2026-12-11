@@ -16,6 +16,8 @@ A collection of books written as Markdown and built into EPUBs.
 - `lib/lint.py` — checks the skill's style rules.
 - `lib/overlap.py` — finds the shared wording for `bin/overlap`.
 - `lib/examples.py` — runs code blocks and inserts their output.
+- `lib/cache.py` — lets a later build skip a Harbor book's unchanged
+  chapters.
 - `lib/runners/` — one runner per tool: `clickhouse.py`, `harbor.py`
   for shell examples against a pinned Harbor and Docker, and
   `python.py` with its `python_worker.py` subprocess.
@@ -29,7 +31,9 @@ A collection of books written as Markdown and built into EPUBs.
 
 ## Check
 
-`bin/build <slug> --check` runs every example in a book without
-building it. Run it for each book you change. The build also lints
+`bin/build <slug> --check` runs a book's examples without building it.
+Run it for each book you change. Harbor books skip leading chapters
+that haven't changed since they last ran, unless the code that runs
+them has; add `--fresh` to run every example. The build also lints
 style rules; `--no-lint` skips that. Run `python3 -m unittest` for
 `lib/` changes.

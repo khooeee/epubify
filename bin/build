@@ -20,6 +20,8 @@ def main():
     parser.add_argument("slug", help="folder name under books/")
     parser.add_argument("--check", action="store_true",
                         help="run the examples without building")
+    parser.add_argument("--fresh", action="store_true",
+                        help="run every example, even in unchanged chapters")
     parser.add_argument("--cover", action="store_true",
                         help="draw the cover without building")
     parser.add_argument("--no-lint", action="store_true",
@@ -36,7 +38,7 @@ def main():
         if problems:
             print("\n".join(problems))
             sys.exit(f"style problems: {len(problems)}")
-    chapters = render_examples(book, cache)
+    chapters = render_examples(book, cache, args.fresh)
     if args.check:
         print(f"ok: {len(chapters)} chapters checked")
         return

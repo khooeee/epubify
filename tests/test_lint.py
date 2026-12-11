@@ -165,6 +165,43 @@ class LintTest(unittest.TestCase):
         problems = self.book(text)
         self.assertIn("never closes", problems[0])
 
+    def test_fences_that_would_not_run(self):
+        code = "SELECT 1\n"
+        cases = {
+            "no newline at the end": f"```sql\n{code}```",
+            "space after the closer": f"```sql\n{code}``` \n",
+            "space before the attributes": f"``` {{.sql}}\n{code}```\n",
+            "space before the language": f"``` sql\n{code}```\n",
+            "space after the opener": f"```sql \n{code}```\n",
+            "four backticks": f"````sql\n{code}````\n",
+            "extra words": f"```sql title\n{code}```\n",
+            "missing closer": f"```sql\n{code}\n```sql\n{code}",
+            "tildes": f"~~~sql\n{code}~~~\n",
+            "indented": f"   ```sql\n   {code}   ```\n",
+            "in a list": f"- ```sql\n  {code}  ```\n",
+            "in a quote": f"> ```sql\n> {code}> ```\n",
+        }
+        for name, block in cases.items():
+            with self.subTest(name):
+                problems = self.book("# T\n\n" + block)
+                self.assertTrue(any("won't run" in p for p in problems),
+                                problems)
+
+    def test_bad_closer_is_reported_once_on_its_line(self):
+        good = "```sql\nSELECT 1\n```\n"
+        text = chapter() + "\n```sql\nSELECT 1\n``` \n\n" + good
+        problems = self.book(text)
+        self.assertEqual(len(problems), 1)
+        at = text.split("\n").index("``` ") + 1
+        self.assertIn(f"01-one.md:{at}: close the block", problems[0])
+
+    def test_fences_that_are_fine(self):
+        for opener in ("```", "```sql", "```{.sql .hide}",
+                       '```{.sql .append file="a b.sql"}'):
+            with self.subTest(opener):
+                text = chapter() + f"\n{opener}\nSELECT 1\n```\n"
+                self.assertEqual(self.book(text), [])
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -1,7 +1,8 @@
 """Run a book's code examples and insert their real output.
 
 Chapters run in order and share one state directory. A runner that sets
-SNAPSHOT can resume from the last unchanged chapter; see cache.py.
+SNAPSHOT can resume from the last unchanged chapter, unless the build
+is fresh; see cache.py.
 A fenced block in the runner's language runs in that same order, so
 later examples can use tables made by earlier ones. Classes on the
 fence change that:
@@ -28,16 +29,19 @@ ATTR = re.compile(r'(\w+)="([^"]*)"')
 FLAGS = {"norun", "quiet", "error", "hide", "append"}
 
 
-def render_examples(book, cache_dir):
-    """Write processed chapters under cache_dir/rendered and return them."""
+def render_examples(book, cache_dir, fresh=False):
+    """Write processed chapters under cache_dir/rendered and return them.
+
+    `fresh` runs every example, even in chapters that haven't changed.
+    """
     cache_dir.mkdir(parents=True, exist_ok=True)
     runner = None
     if book.runner:
         runner = importlib.import_module(f"runners.{book.runner}")
-    return _render_book(book, cache_dir, runner)
+    return _render_book(book, cache_dir, runner, fresh)
 
 
-def _render_book(book, cache_dir, runner):
+def _render_book(book, cache_dir, runner, fresh=False):
     rendered = cache_dir / "rendered"
     rendered.mkdir(parents=True, exist_ok=True)
     state = cache_dir / "state"
@@ -47,10 +51,12 @@ def _render_book(book, cache_dir, runner):
     token = cache.stamp(book, runner)
     manifest = cache.load_manifest(cache_dir / "manifest.json")
     start = 0
-    if _snapshots(runner):
+    if _snapshots(runner) and not fresh:
         start = cache.resume_at(
             [c.name for c in chapters], hashes, manifest, token,
             rendered, snaps)
+    if start:
+        print(f"skipped {start} unchanged chapters (--fresh runs them)")
     if runner and start < len(chapters):
         if start == 0:
             runner.reset(state, book)
