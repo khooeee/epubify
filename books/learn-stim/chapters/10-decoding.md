@@ -112,7 +112,7 @@ The decoder takes it, predicts the wrong flip, and the memory fails.
 For our distance-3 code, two errors in the right places are enough
 to fool it. That is why the failure rate didn't fall further. The fix
 is a bigger code, where it takes more errors to fool the decoder.
-That is the next chapter.
+That is the [next chapter](#chapter-11).
 
 ## Other decoders
 

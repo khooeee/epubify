@@ -152,7 +152,7 @@ print(f"{obs.mean():.0%} of shots flipped the observable")
 Many shots have some event. And without any correction, the
 observable flips in a good fraction of shots: qubit 4 alone, left to
 its fate. The detection events hold the clues to put that right. The
-next two chapters turn clues into corrections.
+[next two chapters](#chapter-9) turn clues into corrections.
 
 ## Summary
 

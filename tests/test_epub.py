@@ -19,6 +19,7 @@ class ArgsTest(unittest.TestCase):
                      pathlib.Path("out.epub"))
         self.assertIn("--syntax-highlighting=none", args)
         self.assertIn("--metadata=identifier=urn:epubify:learn-stim:v2", args)
+        self.assertIn("--toc-depth=1", args)
 
 
 class CoverTest(unittest.TestCase):

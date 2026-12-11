@@ -135,8 +135,8 @@ drawer is nearly instant, however full it is:
 ALTER TABLE shop.events_by_month DROP PARTITION 202601;
 ```
 
-Partitions are for housekeeping, not for speed. The index in the next
-chapter handles speed. And beware of too many drawers. A drawer for
+Partitions are for housekeeping, not for speed. The index in the [next
+chapter](#chapter-5) handles speed. And beware of too many drawers. A drawer for
 each day, kept for ten years, is thousands of drawers with a few
 cards in each, and we are back to too many piles. A drawer for each
 month is plenty. Many tables need none.

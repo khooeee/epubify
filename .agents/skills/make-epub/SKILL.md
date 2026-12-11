@@ -100,6 +100,24 @@ to a dark ground. What holds up is near-black on the page color.
 8. Finish the license check. Then report the EPUB's path and anything
    the check left open.
 
+## Links
+
+The build adds these, so write them as plain text:
+
+- `chapter 5`, `chapters 4 and 5`, `chapters 1–5` and `Appendix B` link
+  to what they name. Write the number as digits. Headings and code are
+  left alone.
+- A chapter's exercises link to its answers and back. Title the answers
+  appendix `# Appendix B: Answers {.unnumbered}`, with a
+  `## Chapter N {.unnumbered}` heading for each chapter.
+
+When a sentence names a chapter some other way, write the link:
+`the [next chapter](#chapter-6)`. The ids are `#chapter-6`,
+`#chapter-6-exercises`, `#chapter-6-answers` and `#appendix-b`.
+
+A link to a chapter, appendix or answer that doesn't exist fails the
+build. The contents page lists only `#` headings.
+
 ## Code examples
 
 A fenced block in the runner's language runs in chapter order against

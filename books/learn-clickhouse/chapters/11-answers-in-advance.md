@@ -19,7 +19,7 @@ old rows. They don't need to. They saw them when they came in.
 
 So there are three things: the big table, the clerk, and the clerk's
 notebook. Here is the notebook. It is a `SummingMergeTree`, from the
-last chapter, so its lines add themselves up:
+[last chapter](#chapter-10), so its lines add themselves up:
 
 ```{.sql .hide}
 CREATE TABLE shop.live AS shop.events;
@@ -118,7 +118,7 @@ coming back. Combining the handfuls gives the truth: fifty thousand.
 
 Nearly any aggregate can be stored this way. The engine that keeps
 handfuls in a table, and combines them during merges, is the
-`AggregatingMergeTree` from the last chapter.
+`AggregatingMergeTree` from the [last chapter](#chapter-10).
 
 ## A clerk with no room behind them
 

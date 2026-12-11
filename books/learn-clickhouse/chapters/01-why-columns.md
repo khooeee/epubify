@@ -103,8 +103,8 @@ every table sorted in an order you choose. If a table is sorted by
 date, and you ask about Tuesday, it can jump straight to Tuesday.
 
 This is the most important idea in the book, and it gets its own
-chapter. For now, remember that ClickHouse saves work twice. Columns
-let it skip most of the *width* of a table. Sorting lets it skip most
+[chapter](#chapter-5). For now, remember that ClickHouse saves work
+twice. Columns let it skip most of the *width* of a table. Sorting lets it skip most
 of the *length*.
 
 ## What you give up

@@ -5,8 +5,8 @@ on disk. Every job writes a folder, and every trial inside it writes
 its own. Learning to read these folders is how you answer the
 question that always follows a score: *why*?
 
-This chapter walks through the folder from the oracle run in the last
-chapter.
+This chapter walks through the folder from the oracle run in the [last
+chapter](#chapter-2).
 
 ## The jobs folder
 

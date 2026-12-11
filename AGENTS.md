@@ -23,6 +23,8 @@ A collection of books written as Markdown and built into EPUBs.
   `python.py` with its `python_worker.py` subprocess.
 - `lib/cover.py` — sets the lettering on the art and renders the cover.
 - `lib/epub.py` — calls pandoc.
+- `lib/links.lua` — the pandoc filter that links chapter mentions,
+  exercises and answers.
 - `styles/kindle.css` — the stylesheet for every book. The reader is
   grayscale e-ink at best, so the build leaves code uncolored and the
   styles use weight, underline, and dark rules instead of hue.
