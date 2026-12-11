@@ -1,12 +1,16 @@
 """Focused checks for how lib/examples.py renders fenced blocks."""
+import contextlib
+import io
 import pathlib
 import shutil
 import sys
 import tempfile
 import unittest
+from unittest import mock
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent / "lib"))
 
+import cache  # noqa: E402
 from book import Book  # noqa: E402
 from examples import FENCE, _render, _render_book, _run  # noqa: E402
 
@@ -77,6 +81,7 @@ class SnapRunner:
 
     def __init__(self):
         self.runs = []
+        self.output = "ok"
         self.resets = 0
         self.resumes = 0
         self.path = None
@@ -95,7 +100,7 @@ class SnapRunner:
     def run(self, code):
         self.runs.append(code)
         (self.path / "n").write_text(str(len(self.runs)))
-        return True, "ok"
+        return True, self.output
 
 
 class ResumeTest(unittest.TestCase):
@@ -111,25 +116,68 @@ class ResumeTest(unittest.TestCase):
                          runner="sql")
         self.cache = pathlib.Path(tmp.name) / "cache"
         self.runner = SnapRunner()
+        # Stand-ins for lib/, so a test can edit the code a build uses.
+        self.lib = pathlib.Path(tmp.name) / "lib"
+        (self.lib / "runners").mkdir(parents=True)
+        for name in ("cache.py", "examples.py", "runners/sql.py"):
+            (self.lib / name).write_text("old")
+        patch = mock.patch.object(cache, "LIB", self.lib)
+        patch.start()
+        self.addCleanup(patch.stop)
+
+    def build(self, fresh=False):
+        """Build the book and return (code run, rendered text, printed)."""
+        self.runner.runs.clear()
+        printed = io.StringIO()
+        with contextlib.redirect_stdout(printed):
+            paths = _render_book(self.book, self.cache, self.runner, fresh)
+        text = "".join(path.read_text() for path in paths)
+        return list(self.runner.runs), text, printed.getvalue()
 
     def test_second_build_skips_unchanged_chapters(self):
-        _render_book(self.book, self.cache, self.runner)
-        self.runner.runs.clear()
-        _render_book(self.book, self.cache, self.runner)
-        self.assertEqual(self.runner.runs, [])
+        _, _, printed = self.build()
+        self.assertEqual(printed, "")
+        ran, _, printed = self.build()
+        self.assertEqual(ran, [])
+        self.assertIn("skipped 2 unchanged chapters", printed)
         self.assertEqual(self.runner.resets, 1)
         self.assertEqual(self.runner.resumes, 0)
 
     def test_a_later_chapter_resumes(self):
-        _render_book(self.book, self.cache, self.runner)
+        self.build()
         chapter = self.root / "chapters" / "02-b.md"
         chapter.write_text("```sql\nSELECT 9\n```\n")
-        self.runner.runs.clear()
-        _render_book(self.book, self.cache, self.runner)
+        ran, _, _ = self.build()
         self.assertEqual(self.runner.resets, 1)
         self.assertEqual(self.runner.resumes, 1)
-        self.assertEqual(self.runner.runs, ["SELECT 9\n"])
+        self.assertEqual(ran, ["SELECT 9\n"])
         self.assertEqual(self.runner.restored, "1")
+
+    def test_fresh_runs_unchanged_chapters(self):
+        self.build()
+        self.runner.output = "new"
+        _, text, _ = self.build()
+        self.assertNotIn("new", text)
+        ran, text, printed = self.build(fresh=True)
+        self.assertEqual(ran, ["SELECT 1\n", "SELECT 2\n"])
+        self.assertEqual(text.count("new"), 2)
+        self.assertNotIn("ok", text)
+        self.assertEqual(printed, "")
+        self.assertEqual(self.build()[0], [])  # a fresh build is cached too
+
+    def test_changed_code_runs_every_chapter(self):
+        self.build()
+        for name in ("cache.py", "examples.py", "runners/sql.py",
+                     "runners/sql_helper.py"):
+            with self.subTest(name):
+                (self.lib / name).write_text("new")
+                self.assertEqual(self.build()[0], ["SELECT 1\n", "SELECT 2\n"])
+                self.assertEqual(self.build()[0], [])
+
+    def test_another_runners_code_is_ignored(self):
+        self.build()
+        (self.lib / "runners" / "other.py").write_text("new")
+        self.assertEqual(self.build()[0], [])
 
     def test_failure_names_the_line(self):
         class R:
