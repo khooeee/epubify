@@ -54,4 +54,6 @@ short.
 
 Every example was tested with Python 3.14, Stim 1.16.0, PyMatching
 2.4.0 and sinter 1.16.0. Random results use fixed seeds, so the same
-versions on the same kind of computer print the same numbers.
+versions on the same kind of computer print the same numbers. The one
+exception is the table in chapter 13, which changes a little every
+time the book is built.

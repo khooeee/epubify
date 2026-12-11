@@ -2,7 +2,7 @@
 title = "Learn Stim"
 subtitle = "Quantum error correction from zero"
 author = "Chris Khoo"
-version = 2
+version = 3
 runner = "python"
 python = "3.14"
 packages = ["stim==1.16.0", "pymatching==2.4.0", "sinter==1.16.0"]
