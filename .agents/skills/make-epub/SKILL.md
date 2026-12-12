@@ -116,7 +116,8 @@ When a sentence names a chapter some other way, write the link:
 `#chapter-6-exercises`, `#chapter-6-answers` and `#appendix-b`.
 
 A link to a chapter, appendix or answer that doesn't exist fails the
-build. The contents page lists only `#` headings.
+build. The contents page lists only `#` headings. Chapters show their
+chapter numbers, with no extra list numbering.
 
 ## Code examples
 
