@@ -160,7 +160,7 @@ engines like this for MySQL, Kafka, Amazon S3 and many more.
 
 And one stores nothing at all. The **`Null`** engine throws away every
 row you give it. It sounds like a joke. But hold on to it, because the
-next chapter gives it a job.
+[next chapter](#chapter-11) gives it a job.
 
 ## Summary
 

@@ -4,8 +4,11 @@ The reader is a grayscale e-ink screen at best, so code stays
 uncolored. Token colors would vanish there and leave noisy spans.
 """
 import html
+import pathlib
 import subprocess
 import zipfile
+
+LINKS = pathlib.Path(__file__).resolve().parent / "links.lua"
 
 
 def make_epub(book, chapters, cover, styles, dist):
@@ -28,8 +31,8 @@ def _args(book, chapters, cover, styles, target):
     args = ["pandoc", "--from=markdown", "--to=epub3",
             "--syntax-highlighting=none",
             f"--css={styles / 'kindle.css'}",
-            "--toc", "--toc-depth=2", "--split-level=1",
-            "--number-sections",
+            "--toc", "--toc-depth=1", "--split-level=1",
+            "--number-sections", f"--lua-filter={LINKS}",
             f"--metadata=identifier={_identifier(book)}",
             "-o", str(target)]
     for key, value in meta.items():

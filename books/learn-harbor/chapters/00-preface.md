@@ -49,7 +49,7 @@ and build a task with more than one step.
    Hub, adapting an existing benchmark, and multi-step tasks.
 
 Each chapter ends with a summary and a few questions to think about.
-The answers are in the last appendix.
+The answers are in Appendix B.
 
 ## Following along {.unnumbered}
 

@@ -219,7 +219,8 @@ harbor run -p logbench -a oracle --job-name separate
 ```
 
 The trial folders now keep the agent's answers, since they were
-collected as artifacts. That will matter in the next chapter.
+collected as artifacts. That will matter in the [next
+chapter](#chapter-11).
 
 ```console
 cat jobs/separate/*/artifacts/app/answer.txt
