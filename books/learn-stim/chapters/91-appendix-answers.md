@@ -139,8 +139,8 @@
 
 ## Chapter 13 {.unnumbered}
 
-1. To pin down a rate you need a fixed number of failures, a few
-   hundred. The rarer the failures, the more shots that takes.
+1. To pin down a rate you need a fixed number of failures, about
+   a thousand. The rarer the failures, the more shots that takes.
 2. At 0.9% and 1.1%, where distance 3 fails less often.
 3. It checks both kinds of error, with four-CNOT checks on noisy
    helpers. More operations mean more ways to fail, so the noise must
