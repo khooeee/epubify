@@ -40,14 +40,14 @@ Twelve circuits in all, from 17 to 97 qubits.
 
 ## Collecting
 
-Now sinter runs them. We allow up to 200,000 shots per task, and stop
-any task early once it has seen 300 failures, which is enough to pin
-down its rate to within about 6%:
+Now sinter runs them. We allow up to a million shots per task, and
+stop any task early once it has seen 1,000 failures, which is enough
+to pin down its rate to within about 3%:
 
 ```python
 stats = sinter.collect(
     num_workers=4, tasks=tasks, decoders=["pymatching"],
-    max_shots=200_000, max_errors=300)
+    max_shots=1_000_000, max_errors=1_000)
 ```
 
 Each result records the task's metadata, how many shots it took, and
@@ -119,7 +119,7 @@ overnight on a big machine.
 
 - Sinter runs many Stim tasks in parallel, sampling and decoding
   until it has enough failures or hits a shot limit.
-- About 300 failures per task gives rates good to within about 6%.
+- About 1,000 failures per task gives rates good to within about 3%.
 - Below the threshold, rows fall from left to right. Above, they
   rise. The crossing is the threshold.
 - The surface code's threshold is roughly 0.7% to 1%, depending on

@@ -34,7 +34,8 @@ circuit many times and look at all the results. Each run is called a
 
 Stim makes this fast. It first **compiles** a circuit into a sampler,
 then asks the sampler for shots. A **seed** fixes the random choices,
-so the book prints the same results every time it is built.
+so a seeded sampler gives the same results every time the book is
+built.
 
 This small helper runs ten shots and prints each shot's measurements
 as a group of bits. The book uses it often:
