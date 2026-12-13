@@ -1,0 +1,7 @@
+[book]
+title = "Learn Anneal"
+subtitle = "Verify Rust programs with Lean 4"
+author = "Chris Khoo"
+version = 1
+runner = "anneal"
+description = "A bedtime guide to Anneal, the alpha-stage formal verifier that checks Rust programs against Lean 4 proofs, with every example run on cargo-anneal 0.2.0-alpha.16."
