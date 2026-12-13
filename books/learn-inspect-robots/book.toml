@@ -2,7 +2,7 @@
 title = "Learn Inspect Robots"
 subtitle = "Evaluate robot policies, from a toy world to Isaac Lab"
 author = "Chris Khoo"
-version = 2
+version = 3
 runner = "python"
 python = "3.12"
 packages = [

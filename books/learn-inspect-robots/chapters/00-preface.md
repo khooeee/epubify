@@ -25,6 +25,27 @@ in a video, and you know that it has joints and a gripper. You do not
 need to know anything about robot learning, simulation or
 evaluation. Each new word is explained when it first appears.
 
+## Versions {.unnumbered}
+
+We tested the examples in December 2026 on Ubuntu 24.04.5 LTS.
+Both test environments used Python 3.12.13, Inspect Robots 1.0.0,
+`inspect-robots-isaacsim` 0.1.1, NumPy 2.5.1 and Gymnasium 1.3.0.
+
+- **Short Python examples.** The book build runs these without a
+  simulator and captures the output you see on the page.
+- **Simulation examples in chapters 9–14.** We ran these separately
+  with Isaac Lab 3.0.0, Isaac Sim 6.2.0, PyTorch 2.11.0 with CUDA
+  13.0 and Warp 1.17.0. We used an NVIDIA GeForce RTX 5090 Laptop
+  GPU with driver 595.104.02.
+
+If you check the versions yourself, look for the `v3.0.0` tag on
+the Isaac Lab repository. Its `isaaclab` Python package has its own
+version number, 28.0.0. Chapter 9 shows how to install that release.
+
+We tested the simulated arm and camera with the book's Statue
+policy. We didn't test a physical arm, an external model server
+or the optional Rerun viewer.
+
 ## The running example {.unnumbered}
 
 The book builds one thing: **nightshift**, a small benchmark meant to
@@ -72,22 +93,10 @@ value, the way the Python prompt does:
 ```
 
 Some setup, such as imports, runs out of sight so the pages stay
-short.
-
-## Versions {.unnumbered}
-
-This edition was tested in December 2026 on Ubuntu 24.04 with
-Python 3.12, Inspect Robots 1.0.0, `inspect-robots-isaacsim`
-0.1.1, NumPy 2.5.1 and Gymnasium 1.3.0. The build runs the short
-examples without a simulator and captures their output.
-
-The simulator examples in chapters 9–14 run separately on an NVIDIA
-GPU. We used Isaac Lab 3.0.0, Isaac Sim 6.2.0 and PyTorch 2.11.0
-with CUDA 13.0. Each launch gets a fresh Python process. Those
-examples share the definitions from earlier pages through a small
-package. The text describes what we saw, from the first reset to
-the last score. The runs used the Statue policy, a simulated arm
-and a real renderer. No physical robot or external model was needed.
+short. Each simulator launch gets a fresh Python process. A small
+package lets those examples share definitions from earlier pages.
+The text describes what we saw, from the first reset to the last
+score.
 
 Inspect Robots is young and moves quickly. The ideas in this book,
 two inputs, a check before anything moves, and a log you can trust,

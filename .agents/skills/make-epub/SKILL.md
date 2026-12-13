@@ -43,7 +43,15 @@ The user's taste in books. When they say how they want books, add it here.
 - Exercises are questions to answer in your head, not code to run.
 - Short sentences and plain words. No filler.
 - Every runnable example is tested. Never hand-write output.
-- Say which version of the tool the book was tested against.
+- In every new or revised book, include a short `## Versions {.unnumbered}`
+  section in `chapters/00-preface.md`, before chapter 1. Give the
+  versions of the main software, runtime, libraries and plugins used
+  to test the examples. Include the operating system or drivers when
+  they affect the results.
+  - If chapters used different setups, say which examples ran on each.
+    Flag any examples that went untested.
+  - Verify the versions against the actual test runs before finishing
+    each edition. A version pin alone doesn't show what ran.
 - The book is read on a grayscale e-ink screen, at best. A phone may
   show the cover in color. The pages themselves have no color to use.
 

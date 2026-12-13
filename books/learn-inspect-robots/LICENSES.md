@@ -1,6 +1,6 @@
 # License check: Learn Inspect Robots
 
-Checked 2026-12-13, version 2. Not legal advice.
+Checked 2026-12-13, version 3. Not legal advice.
 
 I found no issues for personal use under the accepted terms. Before
 publication, review the remaining trademark questions below and add
