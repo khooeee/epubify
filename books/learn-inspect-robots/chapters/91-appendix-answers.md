@@ -109,8 +109,8 @@ not the only one.
 
 ## Chapter 8 {.unnumbered}
 
-1. Isaac Sim needs an NVIDIA RTX graphics card, on Linux or Windows. A
-   Mac has neither.
+1. Isaac Sim requires an NVIDIA RTX GPU and a supported Linux or
+   Windows installation. A MacBook lacks that GPU.
 2. The cube falling off the table terminates the episode. The
    five-second limit truncates it.
 3. 120 divided by 4 is 30 actions per second.
@@ -123,7 +123,9 @@ not the only one.
    starts the simulator inside its own Python process.
 2. You can write the benchmark, pair it with a policy and run the
    check without a GPU, and only use the GPU machine for real runs.
-3. Set `ENABLE_CAMERAS=1` in the environment before the run.
+3. The stock lift only needs physics. A camera also needs rendering
+   enabled when Kit starts. Plugin 0.1.1 launches before it sees the
+   task, so the camera subclass passes `enable_cameras=True`.
 4. Anyone who can reach that port can read every log, including
    configurations and any camera frames that were kept.
 
@@ -131,9 +133,9 @@ not the only one.
 
 1. Seven numbers are joint targets, one per joint. The eighth is the
    gripper.
-2. That the scoring is wrong, since a policy that never moves can't
-   lift anything. Learning that from a free smoke test saves GPU time,
-   and stops you trusting numbers for a real policy later.
+2. Check what ended the episode. Statue keeps asking for home, so
+   a win is suspicious. A dropped cube counts as success on the
+   stock task with plugin 0.1.1.
 3. The setting arrives as text, not a list of camera tuples, so the
    embodiment fails to build. Lists can only be set from Python.
 4. The declarations are fixed values written in the adapter. The
@@ -142,8 +144,8 @@ not the only one.
 
 ## Chapter 11 {.unnumbered}
 
-1. Isaac Lab's modules talk to the simulator as they load, so they
-   fail if it isn't running yet.
+1. The plugin starts Kit before it asks Lab for the task's
+   configuration. There is no scene to inspect at launch.
 2. The adapter finds each reading by name. One joined tensor has no
    names, so nothing matches, and every reading is dropped.
 3. The check compares declarations, and the embodiment declares
@@ -161,10 +163,9 @@ not the only one.
    and every policy works with it unchanged.
 2. The home pose plus half of it again, one and a half times home.
    Several joints would be sent past their limits.
-3. The configuration module imports Isaac Lab, which can only load
-   once the simulator is running. The registration may run long
-   before that, when the package is imported. Text delays the import
-   until Isaac Lab asks for it.
+3. Check `num_rerenders_on_reset`. At zero the new state can arrive
+   with the previous picture. Request a render after reset and
+   compare the cube's position in the two frames.
 4. Nothing terminates, so the trial runs until its budget is used up,
    and ends with no success. `success_at_end` scores it 0.
 5. Six seconds at 50 a second is 300 steps. The stock goal is redrawn
@@ -193,12 +194,12 @@ not the only one.
    after mean different things. A new version keeps them from being
    pooled.
 2. The embodiment was given by name, so the first task closed it,
-   which shut down Isaac Sim. The second task tried to start it again
-   in the same process. Run the tasks from Python with one embodiment
+   which shut down Isaac Sim. Kit may have ended the process before
+   the second task started. Run the tasks from Python with one embodiment
    you own, or one process per task.
 3. Different seeds put the cubes in different places, so part of the
    difference in score may come from easier or harder layouts, not the
    policies.
-4. A renamed task fails loudly, at the first reset. A changed
-   quaternion order fails silently: the name, shape and unit are the
-   same, the numbers look fine, and they mean something else.
+4. Put the cube at the goal and check for success. Drop it below
+   the table and check for no success. A scorer stuck at zero would
+   pass only the second test.

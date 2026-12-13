@@ -1,16 +1,16 @@
 # The isaacsim Embodiment
 
 The plugin gives Inspect Robots one new embodiment, registered as
-`isaacsim`. It wraps any Isaac Lab task as a body and its world. Out
-of the box it is set up for a Franka Panda under joint control, on the
-lift task. This chapter reads what it declares, builds a policy that
-fits it, and shows how to run the pair, from Python and from the
-command line.
+`isaacsim`. It wraps an Isaac Lab environment as a body and its
+world. The plugin describes a Franka Panda under joint control.
+Its default task name comes from an older version of Lab. We'll
+give it the current name and check how much of that description
+survives the first trial.
 
 ## What it declares
 
-You built one in chapter 3, and it is still in the session as `arm`.
-Start with its actions:
+Chapter 9 left a default embodiment in the session as `arm`.
+Start with its actions.
 
 ```python
 space = arm.info.action_space
@@ -65,24 +65,34 @@ Last, the rate and the capabilities:
 arm.info.control_hz, sorted(arm.info.capabilities)
 ```
 
-Thirty commands a second. A simulator can be seeded and reset, it can
-render, and it has privileged success: it knows the true state of the
-world, so it can say when a task is done. It doesn't claim
-`self_paced`, so trials run as fast as the GPU allows.
+Thirty commands a second by default. The simulator can reset with
+a seed and render pictures. It also declares privileged success.
+That means it knows the world's true state and can tell whether
+the task is done. It doesn't claim `self_paced`, so trials run as
+fast as the GPU allows.
 
 Keep two of these declarations in mind. The lift task, as chapter 8
-said, acts 50 times a second, not 30. And nothing yet guarantees that
+said, acts 50 times a second. And nothing yet guarantees that
 the task's own observations match the five readings promised here.
 Declarations are promises. The next two chapters check whether the
 lift task can keep them.
 
 ## Settings
 
-Everything above can be changed when the embodiment is built. The
-main settings are:
+Keep the old rate for a comparison in chapter 12. Then rebuild
+the arm. Lab 3 registers the lift under `IsaacContrib-Lift-Cube-Franka`.
+The plugin's default, `Isaac-Lift-Cube-Franka-v0`, won't resolve
+in this release. Give the adapter the right name and rate together.
 
-- `task_id`, the Isaac Lab task to load. The default is
-  `Isaac-Lift-Cube-Franka-v0`.
+```python
+default_hz = arm.info.control_hz
+STOCK = "IsaacContrib-Lift-Cube-Franka"
+arm = IsaacSimEmbodiment(task_id=STOCK, control_hz=50.0)
+arm.task_id, arm.info.control_hz
+```
+
+Several other settings shape the same adapter.
+
 - `num_arm_joints`, the arm's joints, 7 by default. The action has
   this many numbers plus one for the gripper.
 - `cameras`, a list of name, height and width for each camera.
@@ -104,8 +114,8 @@ plugin of its own.
 
 To run anything you need a policy that emits eight joint targets.
 Real choices come later in this chapter. First, write the simplest
-one possible: **Statue**, which holds the Franka at its home pose
-with the gripper open, and never moves.
+one possible. **Statue** asks for the home pose and an open gripper
+every time. The next chapter checks what the arm makes of that request.
 
 Isaac Lab's Franka starts at these joint angles, in radians:
 
@@ -148,9 +158,9 @@ class Statue(PolicyBase):
 Why bother? Because the first run on a new simulator setup should be
 a **smoke test**: the cheapest possible policy, used to prove that
 reset, step, logging and scoring all work end to end. If Statue
-crashes, the problem is the setup, not a model. If Statue scores a
-success on a lifting task, the problem is the scoring. A VLA run
-costs GPU time and attention; a Statue run costs neither.
+crashes, there's no model server to investigate. If it scores a
+success on a lifting task, check what counted as success. The
+simulator still needs the GPU, but the policy is just an array.
 
 ## Nightshift learns to lift
 
@@ -175,29 +185,34 @@ check:
 check_compatibility(Statue(), arm, task=lift).ok
 ```
 
-The pair fits. On a GPU machine, the run is one line:
+The pair fits. On the GPU machine start a fresh process for this
+run. Use the stock arm built above. The `with` block closes it even
+if the policy fails. Read the metrics before leaving the block,
+since closing Kit can end the process.
 
 ```{.python .norun}
-(log,) = eval(lift, Statue(), arm)
+with arm:
+    (log,) = eval(lift, Statue(), arm)
+    assert log.results.errored_trials == 0
+    assert log.stats.total_steps == 1000
+    assert log.results.metrics["lifted"] == 0
 ```
 
-When the run ends, close the embodiment. An object you built is
-yours to close, and an open simulator holds its GPU memory until you
-do:
-
-```{.python .norun}
-arm.close()
-```
+All five scenes reached their time limit. That gives five times
+200 steps. A score of zero with no errors is exactly the result we
+wanted. It still leaves one awkward question. Would a very bad
+policy get a better score?
 
 ## From the command line
 
-The command line needs registered names, so it can't see Statue yet.
-For any registered task and policy, though, the run looks like this:
+The command line needs registered names. Chapter 13 supplies them
+for Statue and the lift. After installing that package you can run
+the stock comparison in another process.
 
 ```bash
 inspect-robots run --task nightshift-lift \
     --policy statue --embodiment isaacsim \
-    -E task_id=Isaac-Lift-Cube-Franka-v0 -E control_hz=50
+    -E task_id=IsaacContrib-Lift-Cube-Franka -E control_hz=50
 ```
 
 Or set the simulator as the `--sim` stand-in once, in the config
@@ -208,7 +223,7 @@ file, with its settings in their own section:
 sim_embodiment = isaacsim
 
 [sim_embodiment.args]
-task_id = Isaac-Lift-Cube-Franka-v0
+task_id = IsaacContrib-Lift-Cube-Franka
 control_hz = 50
 headless = true
 ```
@@ -219,8 +234,9 @@ Then `--sim` picks it up for one run:
 inspect-robots run --task nightshift-lift --policy statue --sim
 ```
 
-When the command line resolves the embodiment by name, it also owns
-it, and closes it when the run ends.
+In either case the command line owns the arm. It warns that it
+can't apply either guard because the stock declaration has no
+bounds. Chapter 13 adds them.
 
 ## Real policies
 
@@ -248,12 +264,11 @@ away before the simulator even starts.
   in the base frame, with no bounds or labels.
 - It promises a 224-pixel camera called `base_rgb`, and joint, hand
   and gripper readings in standard units.
-- It declares 30 commands a second, but the lift task acts 50 times a
-  second.
+- Set `task_id` to `IsaacContrib-Lift-Cube-Franka` and change the
+  default 30 commands a second to 50.
 - Simple settings such as `task_id` and `control_hz` work as `-E`
   pairs. Lists and mappings need Python.
-- Statue, a policy that never moves, is a cheap smoke test for a new
-  setup.
+- Statue always asks for home. Check for five clean timeouts.
 - `sim_embodiment` and `[sim_embodiment.args]` make Isaac Lab the
   `--sim` stand-in.
 

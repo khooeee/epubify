@@ -1,13 +1,12 @@
 # A Plugin for Your Rig
 
-The fitted task works from Python, but only if you remember three
-things: import `nightshift_isaac` first, build the embodiment with the
-right name and rate, and pass the guards by hand. The command line
-remembers none of them. Worse, the stock embodiment declares no bounds,
-so the command line's default guardrails switch themselves off with a
-warning.
+To run the fitted task from Python we had to import
+`nightshift_isaac` and build a camera arm with the right task name
+and rate. The command line still knows nothing about that arm.
+And the stock embodiment declares no bounds, so the command line
+turns off its usual guards with a warning.
 
-A plugin fixes all of it. It is an ordinary Python package that tells
+A plugin can solve both problems. It is an ordinary Python package that tells
 Inspect Robots, through its package metadata, which components it
 provides. Once installed, its names work everywhere: in `eval`, in
 `inspect-robots run`, and in the config file. This chapter turns
@@ -29,17 +28,18 @@ HIGH = np.array([2.8973, 1.7628, 2.8973, -0.0698,
 
 The last number in each is the gripper, from 0 for closed to 1 for
 open. Check these against the documentation for your own arm and its
-firmware before you trust them; newer Franka models differ. They are the limits of the joints themselves, and a lab
-often sets tighter ones to keep the arm clear of its table and walls.
+firmware before you trust them. Other Franka models differ. These
+limits describe individual joints. They can't tell you whether the
+hand is about to hit the table.
 
 Bounds tell the clamp guard where the edges are. The delta-limit
 guard wants something more: how far each number may move in one step.
 Without it, the guard falls back to 5% of the range per step, which
 for the first joint is almost 0.3 radians every fiftieth of a second.
 That is far faster than the real arm can go. The same documentation
-gives the top speed of each joint, about 2.2 radians a second for the first four
-and 2.6 for the last three. Divide by the 50 steps a second the task
-runs, and round down:
+gives the top speed of each joint, about 2.2 radians a second for
+the first four and 2.6 for the last three. Divide by the 50 steps
+a second the task runs, and round down.
 
 ```python
 STEP = (0.04,) * 4 + (0.05,) * 3 + (1.0,)
@@ -53,13 +53,14 @@ open or shut. The labels name each number, so logs and the viewer say
 
 ## A bounded embodiment
 
-The new embodiment is a small subclass of the plugin's. It sets the
-fitted task and true rate as defaults, then rebuilds its declarations
-with the bounds, step sizes and labels added. The declarations are
-frozen dataclasses, so `replace` makes a changed copy:
+Keep the camera launch from chapter 12. A subclass of `CameraArm`
+sets the fitted task and true rate as defaults, then rebuilds its
+declarations with the bounds, step sizes and labels added. The
+declarations are frozen dataclasses, so `replace` makes a copy
+with the changes.
 
 ```python
-class NightshiftFranka(IsaacSimEmbodiment):
+class NightshiftFranka(CameraArm):
     def __init__(self, **settings):
         settings.setdefault("task_id", LIFT_ID)
         settings.setdefault("control_hz", 50.0)
@@ -137,8 +138,8 @@ nightshift-isaac/
   pyproject.toml
   nightshift_isaac/
     __init__.py      registers the gym name
-    lift_cfg.py      the fitted task, from chapter 12
-    franka.py        NightshiftFranka and its bounds
+    lift_cfg.py      the fitted task
+    franka.py        CameraArm and NightshiftFranka
     statue.py        the Statue policy
     tasks.py         the nightshift-lift task
 ```
@@ -149,9 +150,19 @@ moment Inspect Robots loads `NightshiftFranka`, the fitted task's name
 is registered too.
 
 Each factory is something that can be called to make the component.
-A class is already one. For the task and the policy, write small
-functions that return them, such as `def lift_task(): return lift`.
-Then list them in `pyproject.toml`:
+The policy and arm classes already do that. For the task, add
+`def lift_task(): return lift` to `tasks.py`.
+
+Start `pyproject.toml` with the package name and version.
+
+```toml
+[project]
+name = "nightshift-isaac"
+version = "0.1.0"
+```
+
+Below that, register all three names. The policy class serves as
+its own factory.
 
 ```toml
 [project.entry-points."inspect_robots.embodiments"]
@@ -182,43 +193,41 @@ The list now shows `nightshift-franka` beside `cubepick` and
 Everything the run needs is now behind three names:
 
 ```bash
-export ENABLE_CAMERAS=1
 inspect-robots run --task nightshift-lift \
     --policy statue --embodiment nightshift-franka
 ```
 
-The banner names each component and where it came from, and its
-guardrails line lists `clamp` and `delta-limit`, with no warning.
-Settings passed with `-E` still work, and still reach the
-embodiment's constructor: `-E headless=false` opens a window on a
-workstation.
+In our run the banner named Statue and `nightshift-franka`. Both
+`clamp` and `delta-limit` were active. The command line built the
+arm, so it also closed it. Check the JSON log on disk after Kit
+shuts down. The process can exit before the usual summary prints.
 
-To make the fitted simulator the `--sim` stand-in, name it in the
-config file:
+Clear any stock `[sim_embodiment.args]` settings from chapter 10
+before switching. Then name the fitted simulator in the config file.
 
 ```bash
 inspect-robots config set sim_embodiment nightshift-franka
 ```
 
-## The same benchmark on a real arm
+## The simulator switch
 
-This is where the design of Part 1 pays off. Suppose your lab has a
-real Franka, with an Inspect Robots embodiment of its own from another
-plugin, set as the default `embodiment` in the config file. The same
-command runs the same task on either:
+Suppose the defaults in chapter 7 still select CubePick. The
+`--sim` switch should now give Statue the fitted arm. Try it with
+the same task and policy, leaving out the embodiment name.
 
 ```bash
-inspect-robots run --task nightshift-lift --policy my-vla
-inspect-robots run --task nightshift-lift --policy my-vla --sim
+inspect-robots run --task nightshift-lift --policy statue --sim
 ```
 
-The first moves the real arm. The second runs Isaac Lab. Both runs
-are checked for compatibility against the same declarations, both
-are guarded by the same bounds and step limits, and both write logs
-that can be read side by side. For that to hold, the simulated
-embodiment must declare what the real one does: the same action
-meaning, the same readings, the same camera names, the same rate. A
-plugin like this one is where you write that agreement down.
+Why clear the old settings? An explicit `task_id` there overrides
+the default our constructor just set. The name in the banner could
+be right while the world behind it is wrong.
+
+A physical robot could have an embodiment of its own. Before
+comparing its log with the simulation, check the meaning and order
+of the joints, the hand's coordinate frame, the camera names and
+the rate. The simulated limits only check numbers in this example.
+They say nothing about a clear path through a real room.
 
 ## Summary
 

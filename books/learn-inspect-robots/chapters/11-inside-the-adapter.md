@@ -9,9 +9,9 @@ one world into the other.
 
 The peeks call methods whose names start with an underscore. In
 Python that means private: they can change in any release, and a
-program shouldn't rely on them. Here they are a window into the
-adapter, not an interface. They run without Isaac, because they only
-move arrays around.
+program that relies on them needs a version pin. Chapter 12 uses
+one such method to start the renderer. The methods below only
+move arrays around, so we can try them without Isaac.
 
 ## Nothing happens until it must
 
@@ -20,13 +20,13 @@ Isaac Lab are imported inside the methods that need them, the first
 time they're needed. That is why chapter 9 could build one on a
 laptop, and why `inspect-robots list` doesn't take a minute to start.
 
-The first `reset` does two jobs in order. First it launches the
-simulator. It imports PyTorch, then starts Isaac Sim through Isaac
+On the stock arm, the first `reset` launches the simulator and
+builds the task. It imports PyTorch, then starts Isaac Sim through Isaac
 Lab's launcher, with the `headless` and `device` settings you gave.
-Then it builds the task:
+The rest happens in five steps.
 
 1. It imports Isaac Lab's task package, which registers every
-   `Isaac-` name with Gymnasium. This has to come after the launch.
+   task family with Gymnasium, including the contributed lift.
 2. It asks Isaac Lab for the configuration registered under
    `task_id`, with one copy of the world and your device.
 3. When headless, it turns off every `debug_vis` switch in that
@@ -50,15 +50,15 @@ epoch. The lift task uses it to place the cube.
 
 ## One simulator per process
 
-Isaac Sim allows only one running application per process. Starting
-a second one crashes. The adapter keeps the running application in a
-module-level variable, and a second embodiment built in the same
-process reuses it instead of launching another.
+Use one running Kit application per process. Starting a second
+one can crash the process. The stock adapter keeps the running
+application in a module-level variable. A second stock embodiment
+in the same process reuses it.
 
 The same rule shapes how you should run more than one task. Two tasks
 can share a process, one after the other, with the same simulator.
-They can't run side by side in one process. Chapter 14 comes back to
-this.
+Use one live arm for both. The camera subclass in chapter 12 owns
+its own app and must be the only arm in its process.
 
 ## Each step
 
@@ -167,18 +167,16 @@ terminates an episode is the cube dropping off the table. So with the
 stock task and this plugin version, the only way a trial is marked a
 success is by knocking the cube onto the floor.
 
-Statue never touches the cube, so its smoke test would score zero, as
-it should. A policy that flails would score better than one that
-carefully does nothing. That is exactly the kind of bug an evaluation
-framework exists to prevent, and it is the strongest reason to read
-an adapter before trusting its numbers.
+We tested both endings in Lab 3. In one trial we put the cube below
+the table. That step reported success, and the cube was already
+back on the table when we read its position. In another trial we
+let the simulator reach its own 250-step limit. The step reported
+a truncation with no success.
 
-The plugin's source repository has since changed this. Its newer
-code, not yet released when this book was written, treats a missing
-success key as failure and logs a warning, with a switch named
-`terminated_implies_success` to opt back in. Either way, the fix is in
-the task, not the adapter: give the task a termination that means
-success and nothing else. Chapter 12 does.
+Statue's ordinary four-second run ended after 200 steps. It never
+reached either of those endings, so the mistake stayed hidden.
+That's why the next chapter tests a known failure and a known
+success as well as running Statue.
 
 ## Holding nothing
 
@@ -191,8 +189,9 @@ flat over thousands of steps.
 Two habits keep a whole run tidy. Close what you build: an embodiment
 you construct is yours to close, and the cleanest way is a `with`
 block, which closes it however the block ends. And if your scorers
-don't need pictures, build the embodiment with no cameras, so none
-are rendered at all.
+don't need pictures, leave the sensor and its observation term out
+of the task. Removing a name from the adapter alone only stops it
+copying the picture.
 
 ## Summary
 
@@ -200,8 +199,8 @@ are rendered at all.
   simulator and builds the task; later resets reuse both.
 - Headless runs switch off debug markers, and the observation group
   is asked to keep its terms separate, so readings keep their names.
-- Only one Isaac Sim app can run per process. A second embodiment
-  reuses it.
+- Keep one Isaac Sim app per process. The stock adapter caches it.
+  The camera subclass in chapter 12 needs a process of its own.
 - Observations are matched by name. Anything missing is dropped
   without an error.
 - Float pictures are assumed to run from 0 to 1. Normalized images
@@ -212,11 +211,11 @@ are rendered at all.
 
 ## Exercises
 
-1. Why must Isaac Lab's task package be imported only after the
-   simulator has launched?
+1. Why can't the stock plugin decide whether to enable rendering
+   by looking for a camera in the task configuration at launch?
 2. What goes wrong if the observation group keeps its default of
    joining all terms into one tensor?
 3. A policy requires `eef_pos`. The compatibility check passed. Why
    might it still fail at the first step?
-4. Explain, in one sentence each, why the stock lift task would score
-   a flailing policy above a still one under plugin 0.1.1.
+4. Why might a flailing policy beat a still one on the stock
+   lift task under plugin 0.1.1?

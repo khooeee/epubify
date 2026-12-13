@@ -49,7 +49,7 @@ exactly why.
 2. **Isaac Lab** (chapters 8–14): what Isaac Sim and Isaac Lab are,
    setting them up, the `isaacsim` embodiment and how it works inside,
    fitting an Isaac Lab task to it, packaging your setup as a plugin,
-   running the benchmark overnight, and what changes in Isaac Lab 3.
+   and checking the results of an overnight run.
 
 Each chapter ends with a summary and a few questions to think about.
 None of them need a computer. Answers are in Appendix B. Appendix A
@@ -57,8 +57,8 @@ is a cheat sheet.
 
 ## How to read the code {.unnumbered}
 
-Examples are Python. They run in order, in one session, so later
-examples can use names made by earlier ones. Output follows the code:
+The short Python examples share a session. Later examples can use
+names made by earlier ones. Output follows the code.
 
 ```python
 print("Hello, robot")
@@ -76,18 +76,18 @@ short.
 
 ## Versions {.unnumbered}
 
-Every runnable example was tested in December 2026 on a Mac, with
-Python 3.11, Inspect Robots 1.0.0, its Isaac Lab plugin
-`inspect-robots-isaacsim` 0.1.1, NumPy 1.26.4 and Gymnasium 1.2.1.
-The output you see is the real output, captured when the book was
-built.
+This edition was tested in December 2026 on Ubuntu 24.04 with
+Python 3.12, Inspect Robots 1.0.0, `inspect-robots-isaacsim`
+0.1.1, NumPy 2.5.1 and Gymnasium 1.3.0. The build runs the short
+examples without a simulator and captures their output.
 
-Isaac Sim needs an NVIDIA graphics card, so it can't run on a Mac.
-The Isaac Lab code in Part 2 targets Isaac Lab 2.3.2 with Isaac Sim
-5.1. It was checked line by line against the Isaac Lab source, but not
-run. Those examples show code with no output, and the text says so.
-Everything on the Inspect Robots side of Part 2 does run, because the
-plugin can be built, inspected and checked without a simulator.
+The simulator examples in chapters 9–14 run separately on an NVIDIA
+GPU. We used Isaac Lab 3.0.0, Isaac Sim 6.2.0 and PyTorch 2.11.0
+with CUDA 13.0. Each launch gets a fresh Python process. Those
+examples share the definitions from earlier pages through a small
+package. The text describes what we saw, from the first reset to
+the last score. The runs used the Statue policy, a simulated arm
+and a real renderer. No physical robot or external model was needed.
 
 Inspect Robots is young and moves quickly. The ideas in this book,
 two inputs, a check before anything moves, and a log you can trust,

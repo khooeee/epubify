@@ -7,112 +7,115 @@ Python environment, on one machine with the right graphics card. This
 chapter builds that environment, step by step, and shows what you can
 already do without it.
 
-The install commands in this chapter follow Isaac Lab 2.3.2's own
-instructions. They were not run for this book, because the book was
-built on a Mac. If a step fails, those instructions are the authority.
+The checks in this chapter answer three different questions.
+Can Python find the right libraries? Can the plugin start Kit?
+Can it load a world and read the arm? If something fails, the last
+question you answered tells you where to look.
 
 ## The machine
 
-You need an NVIDIA RTX graphics card with a current driver, on Linux
-or Windows. On Linux, installing Isaac Sim with pip needs a system C
-library, glibc, of version 2.35 or newer, which rules out Ubuntu 20.04
-and older; Ubuntu 22.04 is fine. You also need plenty of free disk,
-because Isaac Sim and its assets are large.
+The test machine ran Ubuntu 24.04 on an x86-64 processor with an
+NVIDIA GeForce RTX 5090 Laptop GPU and driver 595.104.02. It ran
+headless. The same machine can be reached over SSH from a laptop.
 
-A common arrangement is a GPU machine in a rack or a cloud, reached
-over SSH from a laptop. Everything in this part works that way.
-Isaac Sim runs headless, and the results come back as files and web
-pages.
+Check the GPU before starting a long run. A card can be almost
+idle and still have little memory free. On our machine a model
+server had reserved most of the card while it waited for work.
+The two columns worth looking at are used and free memory.
+
+```bash
+nvidia-smi --query-gpu=name,memory.used,memory.free --format=csv
+```
+
+Allow space for the Python environment, shader caches and the robot
+and table assets. The first reset can fetch files over the network.
+The first camera launch can spend a while compiling shaders. A
+quiet terminal at that point needn't mean the process has stopped.
 
 ## One environment for everything
 
-Isaac Sim 5.x requires Python 3.11 exactly, so make the environment
-with that version. With uv:
+Read NVIDIA's [Omniverse terms](https://docs.omniverse.nvidia.com/dev-guide/latest/common/NVIDIA_Omniverse_License_Agreement.html)
+before downloading Isaac Sim. The simulator has its own licence.
+Review its data collection settings too. Kit can send usage data,
+even when it runs without a window. If prompted for the licence,
+accept it yourself only if you agree.
+
+Use the tagged Isaac Lab checkout. It carries a lock file, a list
+of exact packages that were chosen together. Start in a directory
+of your own with Git and uv installed.
 
 ```bash
-uv venv --python 3.11 isaac-env
-source isaac-env/bin/activate
-```
-
-Then install Isaac Sim from NVIDIA's package index, and a PyTorch
-build that matches its CUDA version:
-
-```bash
-uv pip install "isaacsim[all,extscache]==5.1.0" \
-    --extra-index-url https://pypi.nvidia.com
-uv pip install -U torch==2.7.0 torchvision==0.22.0 \
-    --index-url https://download.pytorch.org/whl/cu128
-```
-
-Those PyTorch versions are the ones Isaac Lab 2.3.2 names for x86
-Linux and Windows. Arm Linux machines use a newer pair; the Isaac Lab
-instructions list it.
-
-The first time Isaac Sim starts, it asks you to accept NVIDIA's
-Omniverse License Agreement. It is a separate licence from the
-open-source ones that cover Isaac Lab and Inspect Robots. Read it and
-accept it yourself.
-
-## Isaac Lab
-
-Isaac Lab installs from its source code. Clone the release and run
-its installer, which installs each of its packages into the active
-environment:
-
-```bash
-git clone --branch v2.3.2 \
+git clone --branch v3.0.0 --depth 1 \
     https://github.com/isaac-sim/IsaacLab.git
 cd IsaacLab
-sudo apt install cmake build-essential
-./isaaclab.sh --install
+uv sync --frozen --extra isaacsim --no-dev --python 3.12
+source .venv/bin/activate
 ```
 
-The installer also brings in the libraries Isaac Lab uses for
-training. You won't need them for evaluation, but they do no harm.
-
-Check that the simulator starts, with one of Isaac Lab's tutorials. It
-opens an empty world and steps it:
-
-```bash
-python scripts/tutorials/00_sim/create_empty.py --headless
-```
-
-If that runs, Isaac Sim and Isaac Lab are working.
+The `isaacsim` extra matters. A plain installation of Lab 3 can
+run other kinds of simulation without installing Kit. The extra
+brings in Isaac Sim 6.2.0. The lock file also picks PyTorch and
+its CUDA libraries. Upgrading them on their own can quietly change
+the other packages the simulator relies on.
 
 ## Inspect Robots
 
-Now add Inspect Robots and its Isaac Lab plugin to the same
-environment, pinned to the versions this book was tested with:
+Add the evaluator and its adapter to that active environment. The
+policy, the adapter and the simulator will all import from it.
 
 ```bash
-uv pip install "inspect-robots[rerun]==1.0.0" \
+uv pip install inspect-robots==1.0.0 \
     inspect-robots-isaacsim==0.1.1
+inspect-robots list embodiments
 ```
 
-The core of Inspect Robots asks only for NumPy, and the `rerun` extra
-adds the live viewer. Neither should disturb the versions that Isaac
-Sim pinned. Then call the command directly, as `inspect-robots`. Avoid
-`uv run inspect-robots` inside a uv project: it re-syncs the project
-to its lock file and can quietly remove what you just installed.
+Look for `isaacsim` in the list. Call the command directly. A
+second `uv sync` or an ordinary `uv run` in the checkout can bring
+the environment back to the lock file and remove your additions.
 
-## A first boot
+A package on a list tells you little about the GPU. This check
+also asks PyTorch to find the first card. It uses package metadata
+to read the version of Sim without starting it.
 
-The plugin's source repository has a script that proves the
-simulator can start under Inspect Robots. It builds the embodiment,
-launches Isaac Sim headless, steps it three times, and prints a
-verdict. If you have the repository checked out, run:
+```{.python .norun}
+from importlib.metadata import version
+import torch
 
-```bash
-python plugins/inspect-robots-isaacsim/scripts/boot_proof.py
+print(version("isaacsim"), torch.__version__)
+print(torch.cuda.get_device_name(0))
 ```
 
-A success line names how long the launch took. Isaac Sim is slow to
-start, so expect the first trial of every run to wait for it.
+## The first reset
+
+Now use the actual plugin in a fresh Python process. The name
+from chapter 8 belongs to Lab 3. We give it explicitly because
+plugin 0.1.1 still defaults to a task name from Lab 2.
+
+```{.python .norun}
+from inspect_robots import Scene
+from inspect_robots_isaacsim import IsaacSimEmbodiment
+
+task_id = "IsaacContrib-Lift-Cube-Franka"
+scene = Scene(id="first", instruction="lift the cube")
+with IsaacSimEmbodiment(task_id=task_id, control_hz=50) as sim:
+    obs = sim.reset(scene, seed=0)
+    print(obs.state["joint_pos"].shape, flush=True)
+```
+
+The reset started Kit, loaded the arm and returned nine joint
+angles. Seven belong to the arm and two to the fingers. Counting
+them is a useful first check. In chapter 10 we'll find out how
+many the policy was promised.
+
+The `with` block closes the simulator. Print anything you need
+inside the block and flush it. Kit can end the Python process
+during shutdown. Use a fresh process for the next example that
+starts the simulator.
 
 ## What works without the simulator
 
-Most of the plugin works on any machine, including the laptop this
-book was built on. Installing it makes the `isaacsim` embodiment
+The book's ordinary Python session has the plugin but no PyTorch
+or simulator. Installing it makes the `isaacsim` embodiment
 appear, as chapter 7 showed. Building one reads no simulator and
 starts nothing:
 
@@ -142,25 +145,14 @@ This split is deliberate, and it is useful. You can write a benchmark,
 pair it with a policy, and check the pair on a laptop, then move to
 the GPU machine only for the part that needs one.
 
-## Headless and cameras
+## Adding sight
 
-The embodiment launches Isaac Sim headless by default, with no window.
-That is right for a remote machine. On a workstation with a screen
-you can watch the arm by passing `-E headless=false` on the command
-line, or `headless=False` in Python.
-
-Cameras are another matter. Isaac Lab refuses to create a camera
-unless the simulator was launched with cameras enabled, and the
-plugin doesn't ask for that. But Isaac Lab's launcher also reads an
-environment variable, `ENABLE_CAMERAS`, and the plugin's launch goes
-through that launcher. So set it for any run whose task has a camera:
-
-```bash
-export ENABLE_CAMERAS=1
-```
-
-The lift task as shipped has no camera, so the first runs don't need
-this. Chapter 12 adds one.
+The stock lift has no camera. Its successful reset proves that the
+physics and the adapter work together. A policy that sees pictures
+needs two more things. The scene must include a camera, and Kit
+must start with rendering enabled. The ordinary plugin launcher
+doesn't request it. Chapter 12 adds both pieces and checks the first
+picture after a reset.
 
 ## Watching from a laptop
 
@@ -170,28 +162,25 @@ the index of every run, and refreshes it as new runs finish. Bind it
 to the machine's network address with `--host 0.0.0.0` only on a
 network you trust, because anyone who can reach it can read the logs.
 
-The second is Rerun. Start the Rerun viewer on your laptop, forward
+The second is Rerun. If you've installed the optional viewer support,
+start the Rerun viewer on your laptop, forward
 its port over SSH, and add `--rerun-connect` to the run. The cameras,
 joint readings and actions stream to your laptop as the trial plays.
 
 ## Summary
 
-- Isaac Sim, Isaac Lab, Inspect Robots and the plugin share one
-  Python 3.11 environment on a machine with an NVIDIA RTX card.
-- Install Isaac Sim 5.1 with pip, a matching PyTorch, Isaac Lab 2.3.2
-  from source, then the pinned Inspect Robots packages.
-- Isaac Sim has its own licence agreement, which you accept yourself.
-- The plugin builds, declares and checks without Isaac. Only `reset`
-  and `step` need the simulator.
-- Runs are headless by default. Tasks with cameras need
-  `ENABLE_CAMERAS=1`.
+- The tested stack uses Lab 3.0.0, Sim 6.2.0 and Python 3.12.
+- Sync the tagged checkout with the `isaacsim` extra, then add
+  Inspect Robots 1.0.0 and its adapter 0.1.1.
+- Listing the embodiment checks discovery. A reset tests the world.
+- The stock lift needs no camera. A visual task needs a camera in
+  the scene and rendering enabled at launch.
 
 ## Exercises
 
 1. Why can't the plugin talk to an Isaac Sim running in another
    process, or on another machine?
 2. Why is it useful that building the embodiment works on a laptop?
-3. A run on a new task fails at the first reset with a message about
-   cameras. What do you change?
+3. Why can a stock reset pass while a task with a camera fails?
 4. Why should `inspect-robots view --serve --host 0.0.0.0` only be
    used on a trusted network?

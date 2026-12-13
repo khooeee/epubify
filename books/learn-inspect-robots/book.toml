@@ -2,13 +2,13 @@
 title = "Learn Inspect Robots"
 subtitle = "Evaluate robot policies, from a toy world to Isaac Lab"
 author = "Chris Khoo"
-version = 1
+version = 2
 runner = "python"
-python = "3.11"
+python = "3.12"
 packages = [
     "inspect-robots==1.0.0",
     "inspect-robots-isaacsim==0.1.1",
-    "gymnasium==1.2.1",
-    "numpy==1.26.4",
+    "gymnasium==1.3.0",
+    "numpy==2.5.1",
 ]
-description = "A bedtime guide to Inspect Robots, the open evaluation framework for robot policies, and to running it on Isaac Lab, with every runnable example tested on Inspect Robots 1.0.0."
+description = "A bedtime guide to Inspect Robots, the open evaluation framework for robot policies, tested with Inspect Robots 1.0.0, Isaac Lab 3.0.0 and Isaac Sim 6.2.0."

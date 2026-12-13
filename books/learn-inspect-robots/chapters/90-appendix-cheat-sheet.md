@@ -104,6 +104,15 @@ in the process that runs them.
 
 ## The isaacsim embodiment {.unnumbered}
 
+Use Python 3.12, Isaac Lab 3.0.0 and Isaac Sim 6.2.0 with Inspect
+Robots 1.0.0 and plugin 0.1.1. The table gives the plugin defaults.
+For the stock lift in Lab 3, override `task_id` and `control_hz`.
+
+```python
+stock_arm = IsaacSimEmbodiment(
+    task_id="IsaacContrib-Lift-Cube-Franka", control_hz=50.0)
+```
+
 | Setting | Default |
 |---|---|
 | `task_id` | `Isaac-Lift-Cube-Franka-v0` |
@@ -122,9 +131,13 @@ dictionary has no success key.
 
 1. Arm action: absolute, `scale=1.0`, `use_default_offset=False`.
 2. Gripper: `AbsBinaryJointPositionActionCfg` with `threshold=0.5`.
-3. Camera: a `TiledCameraCfg`, raw pictures, `ENABLE_CAMERAS=1`.
-4. `policy` group: one term per declared name, in declared units.
-5. Terminations: only success terminates.
+3. Use `CameraArm` from chapter 12 with `enable_cameras=True`.
+   Add `CameraCfg`, `mdp.image_rgb` with `normalize=False` and
+   `cfg.num_rerenders_on_reset = 1`.
+4. Give `policy` one term per declared name. Read Warp arrays with
+   `.torch`. Quaternions use `(x, y, z, w)`.
+5. Replace the drop termination with `object_reached_goal` from
+   `isaaclab_tasks.core.lift.mdp`.
 6. Time: episode and goal timers longer than any budget; declare
    the true `control_hz`.
 7. Bounds, `max_step` and labels on the action space.

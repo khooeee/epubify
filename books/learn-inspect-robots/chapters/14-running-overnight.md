@@ -1,11 +1,9 @@
-# Running Overnight, and Isaac Lab 3
+# Running Overnight
 
-The name nightshift was a promise: set the run going in the evening,
-read the results in the morning. This last chapter makes good on it.
-It bundles tasks into a versioned benchmark, runs one through the
-night on a GPU machine without losing it to a dropped connection, and
-reads it back over breakfast. Then it looks ahead to Isaac Lab 3,
-which changes enough to break the code of chapter 12 in quiet ways.
+Set a run going in the evening and read the results over breakfast.
+Before you trust a whole night to a policy, try a short rehearsal.
+We'll give Statue two tasks and learn to tell from the logs whether
+the second one actually ran.
 
 ## A benchmark
 
@@ -28,7 +26,7 @@ toy.task_names
 The version is a promise to the reader of your results. Change a
 scene, a rubric or a budget, and bump it, so that numbers from
 different versions are never averaged together. The version is
-recorded, with the name, in every log the benchmark produces:
+recorded, with the name, in every log the benchmark produces.
 
 `eval_benchmark` runs every task, one after the other, and returns
 whether they all finished, along with one log per task:
@@ -57,29 +55,37 @@ the `Benchmark`.
 On Isaac Lab, a benchmark meets the rule from chapter 11: one
 simulator per process. When the embodiment is given by name, the run
 builds a fresh one for each task and closes it at the end, which
-shuts the simulator down. The plugin's own notes call Isaac Sim a
-hard process singleton. Don't count on starting it twice in one
-process, even after a clean close.
+shuts the simulator down. Kit can end the process as it closes. A
+second task might never start.
 
 So for several tasks on the same Isaac Lab task, run from Python, with
 one embodiment that you build and own. It stays open from the first
 task to the last, and the simulator starts once. Here the second task
-is the lift with twice the time:
+is the lift with twice the time. Give the benchmark a new version
+because the first edition used a different simulator and task.
 
 ```python
 lift_long = replace(lift, name="nightshift-lift-long",
                     max_seconds=8.0)
-night = Benchmark(name="nightshift-isaac", version="1",
+night = Benchmark(name="nightshift-isaac", version="2",
                   tasks=[lift, lift_long])
 ```
 
 ```{.python .norun}
 with NightshiftFranka() as franka:
-    ok, logs = eval_benchmark(night, my_vla, franka,
+    ok, logs = eval_benchmark(night, Statue(), franka,
                               guard=["clamp", "delta-limit"])
+    assert ok and len(logs) == 2
+    assert [r.stats.total_steps for r in logs] == [1000, 2000]
+    assert all(r.results.errored_trials == 0 for r in logs)
 ```
 
-From Python the guards are opt-in, as chapter 4 said, so pass them.
+This is the body of `run_night.py`. Import the policy, task and
+bounded arm from the package in chapter 13. Start a fresh process.
+In Python the guards are opt-in, as chapter 4 said, so pass them.
+On the test machine both tasks finished with the camera on. The
+same arm served all ten trials.
+
 Tasks that need a different Isaac Lab task, with another `task_id`,
 need a separate process each: one command per task in a shell
 script, so each gets a fresh simulator.
@@ -91,17 +97,17 @@ parallel, use more processes on more GPUs, or more machines.
 
 ## Surviving the night
 
-A run started over SSH dies when the connection drops, unless it
-runs inside something that outlives the connection. `tmux` is the
-usual choice: start a session, start the run inside it, detach, and
-log out. Reattach in the morning to see how it ended.
+A lost SSH connection can take a run down with it. On the remote
+machine, start a `tmux` session with `tmux new -s night`. Inside it,
+activate the environment from chapter 9, go to the directory holding
+your script, then start the run.
 
 ```bash
-tmux new -s night
-python run_night.py   # then Ctrl-b d to detach
+python run_night.py
 ```
 
-A few habits make the morning easier.
+Press Ctrl-b and then d to detach. In the morning,
+`tmux attach -t night` brings you back. A few habits help.
 
 - **Decide what an error budget is.** Errored trials, where the
   policy crashed or broke a rule, are left out of the metrics and
@@ -123,8 +129,8 @@ A few habits make the morning easier.
 
 ## The morning
 
-Serve the logs folder and open it from your laptop, over the SSH
-tunnel from chapter 9:
+Serve the logs folder on the remote machine. Forward the port
+printed by the command over SSH to read the report on your laptop.
 
 ```bash
 inspect-robots view logs/ --serve
@@ -140,59 +146,38 @@ Then ask the question every night's run is for: is this policy ready
 for the real arm? The answer belongs in the log too, as the reason
 for the next run.
 
-## Isaac Lab 3
+## Reading ten zeroes
 
-Isaac Lab 3.0 came out in October 2026, on Isaac Sim 6.2 and Python
-3.12. The notes below come from reading its 3.0.0 source. Nothing in
-them was run for this book, and the plugin was written for the 2.x
-line, so test before you trust.
+The two logs from our rehearsal both gave Statue zero. Taken alone,
+that number could mean the policy never lifted a cube, the goal
+was unreachable, or the scorer never recognised a lift. To tell
+those stories apart, read a little further.
 
-**A new environment.** Python 3.12 means a fresh environment, built
-the way chapter 9 did with the newer versions. Inspect Robots 1.0
-and the plugin both allow 3.12.
+First count the trials. Five in each log, with none lost to errors.
+Then look at how they ended. Every trial reached `max_seconds`.
+The short task recorded 1,000 steps in all. The long one recorded
+2,000. Doubling the time doubled the number of commands the arm
+could receive. It made no difference to a policy that kept sending
+the same pose.
 
-**Tasks moved.** Isaac Lab 3 reorganized its tasks into families.
-The `manager_based` package is gone, and the single-cube Franka lift
-task now lives under a family of contributed tasks, registered as
-`IsaacContrib-Lift-Cube-Franka`. The plugin's default task name no
-longer exists, so every run must name its task. Nightshift's plugin
-already does. Its imports change, and the goal test now lives with
-the core lifting tasks:
+We repeated the two checks from chapter 12 as short trials, each
+with a budget of five steps. With the cube placed at the goal, the
+trial ended on the first step and `success_at_end` gave it one.
+With the cube below the table, the trial used all five steps and
+scored zero. Together those checks tell us more about the zeroes
+than another hundred runs of Statue would.
 
-```{.python .norun}
-from isaaclab_tasks.contrib.lift import mdp
-from isaaclab_tasks.contrib.lift.config \
-    .franka import joint_pos_env_cfg as stock
-from isaaclab_tasks.core.lift.mdp import object_reached_goal
-```
+One last check belongs to the pictures. Compare the first frame of
+a new trial with the last frame of the previous one. If the cube
+has moved in the simulator but the frames agree pixel for pixel,
+check the render on reset. A policy can spend its first action
+chunk reaching for yesterday's cube.
 
-**Quaternions turned around.** This is the dangerous one. Isaac Lab
-2 wrote quaternions with `w` first. Isaac Lab 3 writes `w` last. The
-camera's rotation in chapter 12 must be rewritten as
-`(0.0, 0.7071, 0.0, 0.7071)`, or the camera will look the wrong way.
-And the `eef_quat` reading changes order, while keeping its name,
-shape and unit. No compatibility check can catch that: a policy that
-reads `eef_quat` the old way will get numbers that look fine and mean
-something else. Either reorder the reading in your observation
-function, so the embodiment keeps one convention across versions, or
-write the convention into the embodiment's documentation and check
-every policy against it.
-
-**Arrays have a new wrapper.** Readings inside Isaac Lab are now
-stored as Warp arrays, NVIDIA's own GPU arrays, behind a wrapper with
-a `.torch` view. Observation functions you write should return that
-view, such as `robot.data.joint_pos.torch`, so they hand PyTorch
-tensors to the manager as before.
-
-**A new launcher.** `AppLauncher`, which the plugin uses, still works
-but is deprecated, and logs a warning, in favour of a function that
-starts only the parts of the simulator a configuration needs. It also
-turns on camera rendering by itself when the scene has cameras.
-
-None of this changes Inspect Robots' side. The task, the policy, the
-rubrics and the logs are the same. That is the point of keeping
-simulator details inside the embodiment and its task: when the
-simulator changes, the benchmark doesn't.
+For a learned policy, keep this little run as a reference. Record
+the policy checkpoint, the plugin version and the Isaac Lab task
+alongside the seed. Change one thing at a time. If the score jumps
+after a simulator upgrade, run Statue and the two controlled checks
+again before crediting the policy.
 
 ## Summary
 
@@ -207,17 +192,17 @@ simulator changes, the benchmark doesn't.
   frames only when they'll be watched.
 - Version 1.0.0 doesn't resume a crashed run. Rerun the unfinished
   tasks.
-- Isaac Lab 3 needs Python 3.12, renames and moves the lift task,
-  puts the quaternion's `w` last, and wraps arrays for Warp.
+- Check trial counts, endings and step totals before interpreting
+  a score. Try a known success and a known failure.
 
 ## Exercises
 
 1. Why must a benchmark's version change when one task's budget
    changes?
-2. You run `inspect-robots run --benchmark nightshift-isaac` with two
-   tasks, and the second task fails as the simulator starts. What is
-   the likely cause, and what is the fix?
+2. A colleague registers the benchmark and runs it with the arm
+   given by name. Only the first task writes a log. What might
+   have happened, and how would you run it?
 3. Two policies are compared on the same benchmark, but one run used
    seed 0 and the other seed 1. Why is the comparison weaker?
-4. Why is the change to quaternion order more dangerous than the
-   renamed task?
+4. Both tasks gave Statue zero. What two checks tell you whether
+   the scorer can recognise success and failure?

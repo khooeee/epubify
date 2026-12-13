@@ -3,13 +3,13 @@
 CubePick taught the shape of an evaluation, but nothing in it can
 slip, fall or collide. To test a real policy before it touches a real
 arm, you want a simulator with real physics and real-looking cameras.
-NVIDIA's Isaac Sim is one of the most widely used. Isaac Lab is the
-framework that turns Isaac Sim scenes into tasks a policy can be
-trained and tested on.
+Imagine the cube sliding off a table. In our setup, Isaac Sim
+moves the cube and draws it falling. Isaac Lab decides that the
+fall ends the episode. Inspect Robots has to decide what score
+to give it. Could a fall ever count as a win?
 
-This chapter explains the two, and how an Isaac Lab task is put
-together, in just enough detail to plug one into Inspect Robots. It
-has no code to run; the next chapter sets up the machine.
+We'll follow those three decisions through the lift task. The
+next chapter sets up the machine.
 
 ## Isaac Sim
 
@@ -35,22 +35,26 @@ object, and only one can exist in a process at a time.
 
 ## Isaac Lab
 
-Isaac Lab is an open-source framework, under the BSD licence, built
-on top of Isaac Sim. It was made for robot learning: training
-policies by reinforcement learning, learning from demonstrations,
-and testing the results. It ships dozens of ready-made tasks, and
-each one is registered under a name with Gymnasium, the standard
-Python interface for environments that take actions and return
-observations.
+Isaac Lab puts a task around that world. Version 3 can run many
+experiments without Isaac Sim, using other physics engines such as
+Newton. This book follows one particular route through Lab. Our lift
+uses PhysX for movement and, once we add a camera, Isaac Sim's RTX
+renderer for pictures. Both run inside the same application, Kit.
 
-The task this book uses is `Isaac-Lift-Cube-Franka-v0`. A Franka
-Panda, a seven-jointed arm with a two-fingered gripper, stands at a
-table. A cube sits in front of it. The goal is to pick the cube up and
-carry it to a target point in the air.
+Gymnasium gives the world a name and a way to ask it to start over
+or take a step. Lab groups its tasks into families. A contributed
+task has `IsaacContrib` in its name. The one we want is
+`IsaacContrib-Lift-Cube-Franka`.
+
+A Franka Panda, a seven-jointed arm with a two-fingered gripper,
+stands at a table. A cube sits in front of it. The goal is to pick
+the cube up and carry it to a target point in the air. A training
+program might reward an arm for getting closer. Nightshift will
+want a yes or no at the end.
 
 ## A task is a set of managers
 
-Most Isaac Lab tasks are **manager-based**. The task is a
+This lift task is **manager-based**. The task is a
 configuration object, and each part of it is handed to a manager
 that does one job:
 
@@ -79,9 +83,11 @@ episode ends in one of two ways. It **terminates** when something
 happened in the world, such as the cube falling off the table. It is
 **truncated** when it runs out of time.
 
-The design is good for training. You change a task by changing its
-configuration, often in a few lines, without touching the simulator.
-Part 2 leans on that: the fixes in chapter 12 are all configuration.
+Here is a strange detail about the lift. The stock task has a
+reward for moving the cube towards its goal. Its only early ending
+is a drop. A trainer can use a reward at every step. An evaluator
+looking for a final verdict has to ask what the ending means.
+Chapter 11 follows the consequences of confusing the two.
 
 ## Steps and time
 
@@ -118,59 +124,49 @@ observation, a reward, whether it terminated, whether it was
 truncated, and an info dictionary. The values are PyTorch tensors that
 live on the GPU.
 
-One habit of Isaac Lab matters for evaluation. When a copy of the
-world terminates or runs out of time, `step` resets that copy on the
-spot, before returning. The observation you get back is the first one
-of the next episode. During training that keeps thousands of copies
-busy. During evaluation it means the last observation of a trial
-shows the start of a new one, so a scorer should never judge by it.
+One habit of the lift task matters for evaluation. When a copy
+terminates or runs out of time, `step` resets that copy before
+returning. The flags describe the episode that just ended. The
+state can already describe the next cube. A picture can lag behind
+both. Use the reason for ending when you score a trial.
 
-## The app comes first
+## Who starts the simulator?
 
-Isaac Sim must be running before most of Isaac Lab can even be
-imported, because Isaac Lab's modules talk to the simulator when they
-load. Every Isaac Lab script therefore starts the same way: launch
-the app with Isaac Lab's `AppLauncher`, then import the rest. The
-plugin does this for you, the first time a trial needs the simulator.
+In a new Lab 3 program, `launch_simulation` can read a configuration
+and start just the parts it needs. A scene with a camera tells the
+launcher to start the renderer. Inspect Robots plugin 0.1.1 does
+things in a different order. At the first reset it starts Kit with
+`AppLauncher`, then asks Lab to build the task. Lab 3 still provides
+this launcher for older programs and prints a deprecation warning.
 
-Two launch settings matter. **Headless** mode runs with no window,
-which is what you want on a server. **Cameras** are off unless you
-enable them, because rendering is expensive; a task that has a camera
-sensor fails at startup without it.
+The order matters. A launcher that hasn't seen the task can't know
+it will need a picture. We'll ask for rendering explicitly in
+chapter 12. A **headless** run simply means no window opens. A
+headless robot can still see.
 
-## Versions
+## One set of versions
 
-Isaac Lab releases are tied to Isaac Sim releases, and Isaac Sim
-releases are tied to a Python version:
-
-| Isaac Lab | Isaac Sim | Python |
-|---|---|---|
-| 2.2 | 4.5 or 5.0 | 3.10 or 3.11 |
-| 2.3 | 4.5, 5.0 or 5.1 | 3.10 or 3.11 |
-| 3.0 | 6.2 | 3.12 |
-
-Isaac Sim 4.x needs Python 3.10, and Inspect Robots 1.0 needs 3.11
-or newer, so the useful pairs start at Isaac Sim 5.0. The plugin was
-written and tested by its authors on Isaac Sim 5.0 with Isaac Lab
-2.2. This book targets the last release of that line: Isaac Lab 2.3.2
-on Isaac Sim 5.1, with Python 3.11.
-
-Isaac Lab 3.0 came out in October 2026, with large changes inside and
-some renamed tasks. Chapter 14 covers what that means for the plugin.
+The examples use Isaac Lab 3.0.0 with Isaac Sim 6.2.0 and Python
+3.12. Keep those three together. A task name in an older article
+may have disappeared. A change in how the simulator writes a
+rotation is harder to spot. The four numbers still fit in the
+same space. We'll check what they mean by looking through a camera
+whose direction we know.
 
 ## Summary
 
 - Isaac Sim simulates physics and renders cameras on an NVIDIA GPU.
   Scenes are USD. Only one simulator app runs per process.
 - Isaac Lab builds tasks on Isaac Sim and registers them with
-  Gymnasium, under names such as `Isaac-Lift-Cube-Franka-v0`.
+  Gymnasium, under names such as `IsaacContrib-Lift-Cube-Franka`.
 - A manager-based task is a configuration: scene, observation
   groups, action terms, events, commands, rewards and terminations.
 - The lift task acts 50 times per second, and its episodes last five
   seconds.
 - Environments are batched over `num_envs` copies. They reset a copy
   inside `step` when its episode ends.
-- The book targets Isaac Lab 2.3.2 on Isaac Sim 5.1 with Python 3.11.
+- The book uses Lab 3.0.0, Sim 6.2.0 and Python 3.12. The plugin
+  launches Kit before it loads the task.
 
 ## Exercises
 
