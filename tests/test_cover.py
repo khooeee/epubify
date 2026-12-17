@@ -34,6 +34,15 @@ class CoverTest(unittest.TestCase):
         self.assertEqual(make_cover(self.book, self.cache),
                          self.root / "cover.png")
 
+    def test_long_title_uses_three_wider_lines(self):
+        (self.root / "cover.svg").write_text(ART)
+        self.book.title = "Proving Software with Lean 4 Proofs"
+        with mock.patch("cover.subprocess.run"):
+            make_cover(self.book, self.cache)
+        svg = (self.cache / "cover.svg").read_text()
+        self.assertEqual(svg.count('font-weight="bold"'), 3)
+        self.assertIn(">Lean 4 Proofs<", svg)
+
     def test_lettering_goes_on_top_of_the_art(self):
         (self.root / "cover.svg").write_text(ART)
         with mock.patch("cover.subprocess.run"):

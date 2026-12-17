@@ -49,6 +49,11 @@ from Gmail yourself. To set it up:
 
 ## Books
 
+- **Proving Software with Lean 4 Proofs** (`learn-lean`) — twelve
+  projects from an undo stack to a three-way merge. The build uses
+  the Lean 4.37.0 toolchain through `elan` and saves the accepted
+  examples in `.cache/learn-lean/state/Book.lean`. Use
+  `bin/build learn-lean --check --fresh` to recheck every proof.
 - **Learn ClickHouse** (`learn-clickhouse`) — from first query to
   production, tested on ClickHouse 26.11.
 - **Learn Harbor** (`learn-harbor`) — evaluating AI agents in

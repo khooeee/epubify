@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1600 2560" width="1600" height="2560">
+  <!-- Two roads join just before the last bus home. -->
+  <defs>
+    <path id="star" d="M0 -21 Q3 -3 17 0 Q3 3 0 21 Q-3 3 -17 0 Q-3 -3 0 -21" fill="#fff2cb"/>
+    <g id="pine">
+      <path d="M-7 0V-58H7V0Z M0 -225L-42 -128L-24 -136L-59 -68L-35 -78L-76 -18L0 -38L76 -18L35 -78L59 -68L24 -136L42 -128Z"/>
+    </g>
+    <g id="house">
+      <path fill="#13372e" d="M-60 0V-69L0 -120L60 -69V0Z"/>
+      <path fill="none" stroke="#a4c3a3" stroke-width="10" stroke-linejoin="round" d="M-74 -63L0 -125L74 -63"/>
+      <path fill="#ffe095" d="M-40 -57H-12V-24H-40ZM12 -57H40V-24H12Z"/>
+    </g>
+    <g id="lamp">
+      <circle r="53" fill="#1a342c"/>
+      <circle r="41" fill="#fef0b3"/>
+      <circle r="27" fill="#fffce6"/>
+    </g>
+  </defs>
+  <rect width="1600" height="2560" fill="#062c23"/>
+  <g fill="#ffedbb">
+    <circle cx="1183" cy="310" r="5"/><circle cx="1325" cy="602" r="8"/>
+    <circle cx="1475" cy="470" r="5"/><circle cx="1459" cy="741" r="6"/>
+    <circle cx="1490" cy="597" r="5"/><circle cx="1455" cy="924" r="6"/>
+    <circle cx="212" cy="1046" r="7"/><circle cx="518" cy="1051" r="6"/>
+    <circle cx="365" cy="947" r="5"/><circle cx="700" cy="1184" r="6"/>
+    <circle cx="862" cy="962" r="7"/><circle cx="975" cy="1112" r="8"/>
+    <circle cx="633" cy="933" r="4"/><circle cx="1505" cy="1182" r="5"/>
+    <circle cx="353" cy="1150" r="5"/><circle cx="1091" cy="987" r="5"/>
+    <circle cx="101" cy="1230" r="6"/><circle cx="746" cy="1020" r="4"/>
+  </g>
+  <use xlink:href="#star" x="1430" y="218"/><use xlink:href="#star" x="1401" y="688"/>
+  <use xlink:href="#star" x="137" y="948"/><use xlink:href="#star" x="464" y="1145"/>
+  <use xlink:href="#star" x="675" y="1067"/><use xlink:href="#star" x="1443" y="1056"/>
+  <use xlink:href="#star" x="1018" y="1264"/><use xlink:href="#star" x="847" y="1180"/>
+  <path fill="#ffebae" d="M1277 921A131 131 0 1 0 1386 1116A125 125 0 0 1 1277 921Z"/>
+  <!-- Layered ridges and lights on either side of the valley. -->
+  <path fill="#3b735d" d="M0 1298Q221 1110 475 1241T976 1273T1600 1180V1770H0Z"/>
+  <path fill="#1f5342" d="M0 1279Q380 1310 731 1415Q1104 1302 1600 1305V1800H0Z"/>
+  <g fill="#123f32">
+    <use xlink:href="#pine" transform="translate(89 1390) scale(1.25)"/>
+    <use xlink:href="#pine" transform="translate(171 1350) scale(.78)"/>
+    <use xlink:href="#pine" transform="translate(526 1388) scale(.78)"/>
+    <use xlink:href="#pine" transform="translate(600 1414) scale(.52)"/>
+    <use xlink:href="#pine" transform="translate(1047 1376) scale(.7)"/>
+    <use xlink:href="#pine" transform="translate(1098 1360) scale(.9)"/>
+    <use xlink:href="#pine" transform="translate(1430 1355) scale(.92)"/>
+    <use xlink:href="#pine" transform="translate(1521 1335) scale(1.43)"/>
+  </g>
+  <use xlink:href="#house" transform="translate(412 1345) scale(.82)"/>
+  <use xlink:href="#house" transform="translate(279 1353)"/>
+  <use xlink:href="#house" transform="translate(1305 1340) scale(1.1)"/>
+  <use xlink:href="#house" transform="translate(1188 1364) scale(.65)"/>
+  <path fill="#53836a" d="M0 1370Q340 1282 800 1469Q1208 1286 1600 1331V2160H0Z"/>
+  <!-- Pale winding roads from the two copies of the town. -->
+  <path fill="#d8d6a5" d="M352 1338C139 1445 821 1357 846 1593L643 1664C741 1416 83 1460 329 1338Z"/>
+  <path fill="#d8d6a5" d="M1240 1339C1417 1427 849 1375 754 1593L957 1664C865 1443 1459 1448 1266 1336Z"/>
+  <path fill="#174636" d="M0 1441Q413 1415 799 1714Q1200 1416 1600 1411V2315H0Z"/>
+  <path fill="#d8d6a5" d="M728 1545Q679 1709 96 2283H1504Q913 1711 873 1545Z"/>
+  <g fill="#0d332b">
+    <use xlink:href="#pine" transform="translate(303 1740) scale(1.33)"/>
+    <use xlink:href="#pine" transform="translate(1430 1708) scale(1.6)"/>
+    <use xlink:href="#pine" transform="translate(1277 1735) scale(1.12)"/>
+  </g>
+  <g fill="#051f1b">
+    <path d="M0 1640Q288 1673 546 1913L179 2287H0ZM1600 1648Q1299 1709 1052 1906L1415 2287H1600Z"/>
+    <use xlink:href="#pine" transform="translate(102 1821) scale(2.24)"/>
+    <use xlink:href="#pine" transform="translate(350 1960) scale(1.55)"/>
+    <use xlink:href="#pine" transform="translate(1290 1975) scale(1.92)"/>
+    <use xlink:href="#pine" transform="translate(1562 1858) scale(2.21)"/>
+    <path d="M0 2250Q800 2140 1600 2250V2560H0Z"/>
+  </g>
+  <ellipse cx="800" cy="2115" rx="444" ry="68" fill="#335448"/>
+  <!-- The overnight service. -->
+  <g stroke="#092b23" stroke-width="15" stroke-linejoin="round">
+    <rect x="529" y="1968" width="102" height="162" rx="31" fill="#0c3028"/>
+    <rect x="969" y="1968" width="102" height="162" rx="31" fill="#0c3028"/>
+    <path fill="#fff0c6" d="M480 1998V1696Q480 1543 621 1532Q800 1515 979 1532Q1120 1543 1120 1696V1998Q1120 2060 1060 2060H540Q480 2060 480 1998Z"/>
+    <rect x="520" y="1650" width="560" height="217" rx="37" fill="#103f35"/>
+    <path d="M480 1714H431V1770M1120 1714H1169V1770" fill="none"/>
+    <rect x="403" y="1732" width="51" height="83" rx="20" fill="#edac55"/>
+    <rect x="1146" y="1732" width="51" height="83" rx="20" fill="#edac55"/>
+  </g>
+  <rect x="661" y="1559" width="278" height="64" rx="31" fill="#0d3229"/>
+  <use xlink:href="#star" x="800" y="1591"/>
+  <path d="M690 1591H750M850 1591H910" stroke="#ffe197" stroke-width="10" stroke-linecap="round"/>
+  <path d="M610 1677L540 1765V1720L577 1677ZM707 1677L571 1846H539L675 1677Z" fill="#49816a"/>
+  <path d="M800 1649V1869" stroke="#fff0c6" stroke-width="20"/>
+  <!-- A small driver awake long after bedtime. -->
+  <path d="M863 1815L860 1693L910 1728Q945 1717 973 1728L1023 1693L1020 1815Q942 1906 863 1815Z" fill="#ffce73"/>
+  <path d="M895 1760V1776M989 1760V1776" fill="none" stroke="#13382d" stroke-width="14" stroke-linecap="round"/>
+  <path d="M930 1785H954L942 1797Z" fill="#13382d"/>
+  <path d="M867 1863A76 58 0 0 1 1019 1863" stroke="#051e1a" stroke-width="20" fill="none"/>
+  <g fill="#fff1c4"><circle cx="883" cy="1828" r="17"/><circle cx="1002" cy="1828" r="17"/></g>
+  <path d="M488 1893H1112V2019H488Z" fill="#e09c4b"/>
+  <rect x="461" y="2031" width="678" height="45" rx="21" fill="#ffebbb" stroke="#092b23" stroke-width="14"/>
+  <path d="M704 1930H896M704 1964H896M704 1998H896" stroke-width="14" stroke="#123329" stroke-linecap="round"/>
+  <path d="M553 1962L133 2280L638 2241L606 1962ZM1047 1962L1467 2280L962 2241L994 1962Z" fill="#fff3c7"/>
+  <use xlink:href="#lamp" x="574" y="1959"/>
+  <use xlink:href="#lamp" x="1026" y="1959"/>
+</svg>

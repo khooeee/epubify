@@ -1,0 +1,7 @@
+[book]
+title = "Proving Software with Lean 4 Proofs"
+subtitle = "From an undo stack to a three-way merge"
+author = "Chris Khoo"
+version = 1
+runner = "lean"
+description = "Prove twelve small programs correct, from an undo stack and a queue to a compiler and a three-way merge. For software engineers new to the Lean 4 proof assistant."

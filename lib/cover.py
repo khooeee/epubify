@@ -35,7 +35,13 @@ def make_cover(book, cache):
 
 def _lettering(book):
     """The series, title and subtitle at the top, the author below."""
-    title = textwrap.wrap(book.title, 9, break_long_words=False)
+    # Let longer titles use the width of the cover before shrinking
+    # the type to squeeze a fourth line into the title area.
+    width = 9
+    title = textwrap.wrap(book.title, width, break_long_words=False)
+    while len(title) > 3:
+        width += 1
+        title = textwrap.wrap(book.title, width, break_long_words=False)
     longest = max(map(len, title))
     size = round(min(245, 540 / len(title),
                      (WIDTH - 2 * MARGIN) / (0.54 * longest)))
