@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1094" viewBox="0 0 1080 1094">
+<title>What survives a screen lock</title>
+<rect width="100%" height="100%" fill="white"/>
+<g fill="none" stroke="#111" stroke-width="8" stroke-linejoin="round" stroke-linecap="round" font-family="Arial, sans-serif" font-weight="bold" font-size="48" text-anchor="middle">
+<rect x="22" y="28" width="1036" height="148" rx="23"/>
+
+<text x="540" y="90" font-size="50" stroke="none" fill="#111">Before first unlock</text>
+<text x="540" y="146" font-size="44" stroke="none" fill="#111">Protected files closed</text>
+<path d="M225 178V326m-19 -22 19 22 19 -22"/>
+<text x="624" y="265" font-size="46" stroke="none" fill="#111">Unlock with secret</text>
+<rect x="22" y="340" width="1036" height="148" rx="23" fill="#111"/>
+
+<text x="540" y="401" font-size="50" stroke="none" fill="white">Unlocked</text>
+<text x="540" y="460" font-size="44" stroke="none" fill="white">Authorized apps can read</text>
+<path d="M225 490V638m-19 -22 19 22 19 -22"/>
+<text x="615" y="579" font-size="46" stroke="none" fill="#111">Lock the screen</text>
+<rect x="22" y="652" width="1036" height="148" rx="23" fill="#111"/>
+
+<text x="540" y="714" font-size="50" stroke="none" fill="white">Screen locked</text>
+<text x="540" y="773" font-size="44" stroke="none" fill="white">Authorized apps can still read</text>
+<path d="M225 802V921m-19 -22 19 22 19 -22"/>
+<text x="615" y="881" font-size="46" stroke="none" fill="#111">Reboot</text>
+<rect x="22" y="936" width="1036" height="128" rx="23"/>
+<text x="540" y="1017" font-size="48" stroke="none" fill="#111">Back to before first unlock</text>
+</g>
+</svg>

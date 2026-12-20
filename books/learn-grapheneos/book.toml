@@ -1,0 +1,7 @@
+[book]
+title = "Learn GrapheneOS"
+subtitle = "Privacy, security, and the phone in your pocket"
+author = "Chris Khoo"
+version = 1
+runner = ""
+description = "Follow a Pixel from its first boot to a night on a train and learn who can see your data, which settings matter, and what to do if the phone goes missing."

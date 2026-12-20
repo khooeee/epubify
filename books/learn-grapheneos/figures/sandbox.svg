@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="680" viewBox="0 0 1080 680">
+<title>File access checked by the kernel</title>
+<rect width="100%" height="100%" fill="white"/>
+<g fill="none" stroke="#111" stroke-width="8" stroke-linejoin="round" stroke-linecap="round" font-family="Arial, sans-serif" font-weight="bold" font-size="48" text-anchor="middle">
+<rect x="30" y="28" width="414" height="125" rx="23" fill="#111"/>
+<text x="237" y="108.18" font-size="52" stroke="none" fill="white">Chat</text>
+<rect x="636" y="28" width="414" height="125" rx="23" fill="#111"/>
+<text x="843" y="108.18" font-size="52" stroke="none" fill="white">Rail</text>
+<path d="M235 154V265m-19 -22 19 22 19 -22"/>
+<path d="M845 154V265m-19 -22 19 22 19 -22"/>
+<path d="M355 155L675 270" stroke-dasharray="15 20"/>
+<path d="M644 240l49 49m0 -49-49 49"/>
+<text x="616" y="204" font-size="40" stroke="none" fill="#111">Denied</text>
+<rect x="30" y="307" width="1020" height="110" rx="23"/>
+<text x="540" y="378.32" font-size="48" stroke="none" fill="#111">Kernel checks file access</text>
+<path d="M235 419V518m-19 -22 19 22 19 -22"/>
+<path d="M845 419V518m-19 -22 19 22 19 -22"/>
+<rect x="30" y="535" width="414" height="120" rx="23"/>
+<text x="237" y="611.32" font-size="48" stroke="none" fill="#111">Chat data</text>
+<rect x="636" y="535" width="414" height="120" rx="23"/>
+<text x="843" y="611.32" font-size="48" stroke="none" fill="#111">Rail data</text>
+</g>
+</svg>

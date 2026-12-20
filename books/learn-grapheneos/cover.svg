@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1600 2560" width="1600" height="2560">
+  <!-- The mail owl keeps one letter behind the shutters as the last train crosses the viaduct. -->
+  <defs>
+    <!-- Leave room for the two wide capitals at the end of the project name. -->
+    <style>text[font-weight="bold"] { font-size: 215px; }</style>
+    <path id="spark" d="M0-26Q3-4 20 0Q3 4 0 26Q-3 4-20 0Q-3-4 0-26Z" fill="#fff3c9"/>
+    <g id="tree">
+      <path d="M-10 0V-68H-94L-43-142H-73L-31-203H-55L0-323L55-203H31L73-142H43L94-68H10V0Z"/>
+    </g>
+    <g id="shutter" stroke="#10243a" stroke-width="14" stroke-linejoin="round">
+      <path d="M0 0L-232 115V625L0 714Z" fill="#83bfca"/>
+      <path d="M-36 62L-197 139V597L-36 658Z" fill="#246286"/>
+      <path d="M-184 176l135-54m-135 117 135-42m-135 105 135-26m-135 90 135-8m-135 73 135 9m-135 55 135 21m-135 43 135 35" stroke="#afdbd7" stroke-width="19"/>
+    </g>
+    <g id="car">
+      <rect width="278" height="92" rx="18" fill="#ffcc74"/>
+      <path fill="#df7043" d="M0 57H278V83Q272 97 256 97H15Q0 97 0 80Z"/>
+      <path d="M21 18h42v28H21zm60 0h42v28H81zm60 0h42v28h-42zm60 0h42v28h-42z" fill="#142b42"/>
+      <path d="M20 84H258" stroke="#ffdc95" stroke-width="6"/>
+      <path d="M36 95v13m190-13v13" stroke="#071d32" stroke-width="28"/>
+    </g>
+  </defs>
+  <rect width="1600" height="2560" fill="#073450"/>
+  <path fill="#0b496b" d="M0 1232Q281 1152 566 1206T1112 1232T1600 1102V2160H0Z"/>
+  <g fill="#ffedc7">
+    <circle cx="112" cy="978" r="8"/><circle cx="216" cy="1170" r="7"/><circle cx="1183" cy="946" r="9"/>
+    <circle cx="307" cy="1013" r="6"/><circle cx="1420" cy="1232" r="9"/><circle cx="1540" cy="1360" r="8"/>
+    <circle cx="83" cy="1462" r="8"/><circle cx="289" cy="1304" r="10"/><circle cx="1523" cy="875" r="8"/>
+    <circle cx="1293" cy="1157" r="6"/><circle cx="690" cy="934" r="7"/><circle cx="969" cy="896" r="5"/>
+    <circle cx="425" cy="1157" r="8"/><circle cx="1205" cy="1250" r="7"/>
+  </g>
+  <use xlink:href="#spark" x="370" y="912"/><use xlink:href="#spark" x="111" y="1282"/>
+  <use xlink:href="#spark" x="1184" y="1099"/><use xlink:href="#spark" x="1512" y="1147"/>
+  <use xlink:href="#spark" x="222" y="1035"/><use xlink:href="#spark" x="458" y="1057"/>
+  <path d="M1414 880A125 125 0 1 0 1510 1060A121 121 0 0 1 1414 880Z" fill="#fff0bd"/>
+  <path fill="#21688b" d="M0 1510L163 1366L398 1559L714 1312L1051 1564L1371 1351L1600 1497V2130H0Z"/>
+  <path fill="#5192a5" d="M0 1702Q246 1440 512 1712T1090 1624T1600 1557V2170H0Z"/>
+  <path fill="#103d57" d="M0 1710Q300 1701 570 1930T1120 1844T1600 1720V2180H0Z"/>
+  <g fill="#103d57">
+    <use xlink:href="#tree" transform="translate(125 1860) scale(.93)"/><use xlink:href="#tree" transform="translate(218 1867) scale(.64)"/>
+    <use xlink:href="#tree" transform="translate(1525 1815) scale(.72)"/><use xlink:href="#tree" transform="translate(1416 1887) scale(.83)"/>
+  </g>
+  <!-- The phone is also a little window. -->
+  <rect x="508" y="976" width="584" height="1060" rx="103" fill="#10243a" stroke="#f9e8be" stroke-width="24"/>
+  <rect x="567" y="1108" width="466" height="752" rx="24" fill="#ffdc90"/>
+  <path fill="#ef9c53" d="M568 1379Q690 1214 800 1400T1032 1267V1854H568Z"/>
+  <rect x="709" y="1030" width="182" height="20" rx="10" fill="#f9e8be"/>
+  <circle cx="945" cy="1040" r="14" fill="#f9e8be"/>
+  <use xlink:href="#shutter" transform="translate(560 1123)"/>
+  <use xlink:href="#shutter" transform="translate(1040 1123) scale(-1 1)"/>
+  <!-- A little owl. -->
+  <path d="M584 1210L716 1280Q800 1252 884 1280L1016 1210Q1021 1322 984 1388Q1098 1730 947 1812Q797 1890 653 1812Q502 1730 616 1388Q579 1322 584 1210Z" fill="#9e4939" stroke="#10243a" stroke-width="18" stroke-linejoin="round"/>
+  <ellipse cx="800" cy="1650" rx="181" ry="198" fill="#ed9952"/>
+  <path d="M800 1350C721 1268 572 1330 610 1460Q629 1544 800 1602Q971 1544 990 1460C1028 1330 879 1268 800 1350Z" fill="#fff0c7"/>
+  <g fill="none" stroke="#10243a" stroke-linecap="round" stroke-width="18">
+    <path d="M659 1424Q703 1478 748 1424M852 1424Q897 1478 941 1424"/>
+  </g>
+  <path fill="#c15730" d="M769 1481Q800 1452 831 1481L800 1526Z"/>
+  <g stroke="#10243a" stroke-width="12" stroke-linejoin="round">
+    <rect x="632" y="1589" width="336" height="216" rx="13" fill="#fff2cf"/>
+    <path d="M635 1594L800 1711L965 1594" fill="#ffe3a5"/>
+    <circle cx="800" cy="1704" r="30" fill="#d95e3b"/>
+    <path d="M603 1519Q509 1626 623 1754Q701 1648 603 1519Z M997 1519Q1091 1626 977 1754Q899 1648 997 1519Z" fill="#a54c35"/>
+  </g>
+  <rect x="492" y="1820" width="616" height="33" rx="16" fill="#fff1c9" stroke="#10243a" stroke-width="9"/>
+  <path d="M650 1847v-28m35 28v-28m230 28v-28m35 28v-28" stroke="#eda44e" stroke-width="24" stroke-linecap="round"/>
+  <path d="M722 1935H878" stroke="#80b6c4" stroke-width="17" stroke-linecap="round"/>
+  <!-- Last train. -->
+  <path d="M0 1953Q430 2104 800 2066T1600 1904V2560H0Z" fill="#081f34"/>
+  <path d="M0 2198H1600V2375H0Z" fill="#28627a"/>
+  <path d="M0 2174H1600V2388H0Z M170 2390V2351A127 127 0 0 1 424 2351V2390Z M478 2390V2351A127 127 0 0 1 732 2351V2390Z M786 2390V2351A127 127 0 0 1 1040 2351V2390Z M1094 2390V2351A127 127 0 0 1 1348 2351V2390Z" fill="#081f34" fill-rule="evenodd"/>
+  <use xlink:href="#car" x="85" y="2051"/><use xlink:href="#car" x="373" y="2051"/><use xlink:href="#car" x="661" y="2051"/>
+  <path fill="#ffcc74" d="M951 2069Q951 2051 970 2051H1100Q1167 2051 1265 2131Q1273 2148 1236 2148H951Z"/>
+  <path fill="#da6940" d="M951 2108H1234L1265 2131Q1273 2148 1236 2148H951Z"/>
+  <path fill="#142b42" d="M976 2069h40v28h-40zm63 0h40v28h-40zm68 0h30l52 28h-82z"/>
+  <path d="M1254 2123L1530 2062V2152Z" fill="#fff1c1"/>
+  <path d="M0 2165H1600" stroke="#93b9bc" stroke-width="15"/>
+  <g fill="#081f34">
+    <use xlink:href="#tree" transform="translate(26 2310) scale(1.58)"/>
+    <use xlink:href="#tree" transform="translate(1490 2300) scale(1.18)"/>
+    <use xlink:href="#tree" transform="translate(1590 2268) scale(1.73)"/>
+  </g>
+  <rect y="2366" width="1600" height="194" fill="#081f34"/>
+</svg>

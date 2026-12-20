@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="820" viewBox="0 0 1080 820">
+<title>Two changes of lock state</title>
+<rect width="100%" height="100%" fill="white"/>
+<g fill="none" stroke="#111" stroke-width="8" stroke-linejoin="round" stroke-linecap="round" font-family="Arial, sans-serif" font-weight="bold" font-size="48" text-anchor="middle">
+<rect x="36" y="24" width="1008" height="135" rx="23" fill="#111"/>
+<text x="540" y="109.86" font-size="54" stroke="none" fill="white">Locked with original OS</text>
+<path d="M204 160V331m-19 -22 19 22 19 -22"/>
+<text x="608" y="263" font-size="48" stroke="none" fill="#111">Unlock wipes data</text>
+<rect x="36" y="345" width="1008" height="135" rx="23"/>
+<text x="540" y="430.52" font-size="53" stroke="none" fill="#111">Unlocked for installation</text>
+<path d="M204 481V652m-19 -22 19 22 19 -22"/>
+<text x="609" y="585" font-size="48" stroke="none" fill="#111">Relock wipes data</text>
+<rect x="36" y="666" width="1008" height="130" rx="23" fill="#111"/>
+<text x="540" y="749.36" font-size="54" stroke="none" fill="white">Locked with GrapheneOS</text>
+</g>
+</svg>

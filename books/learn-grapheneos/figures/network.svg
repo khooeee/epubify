@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="785" viewBox="0 0 1080 785">
+<title>Who handles the connection</title>
+<rect width="100%" height="100%" fill="white"/>
+<g fill="none" stroke="#111" stroke-width="8" stroke-linejoin="round" stroke-linecap="round" font-family="Arial, sans-serif" font-weight="bold" font-size="48" text-anchor="middle">
+<text x="540" y="68" font-size="52" stroke="none" fill="#111">Direct HTTPS</text>
+<rect x="20" y="111" width="280" height="117" rx="23"/>
+<text x="160" y="185.82" font-size="48" stroke="none" fill="#111">Phone</text>
+<path d="M305 170H387m-22 -19 22 19 -22 19"/>
+<rect x="400" y="111" width="275" height="117" rx="23"/>
+<text x="537.5" y="185.82" font-size="48" stroke="none" fill="#111">Café</text>
+<path d="M680 170H765m-22 -19 22 19 -22 19"/>
+<rect x="778" y="111" width="282" height="117" rx="23"/>
+<text x="919" y="185.82" font-size="48" stroke="none" fill="#111">Railway</text>
+<path d="M32 321H1048" stroke-dasharray="15 20"/>
+<text x="540" y="423" font-size="52" stroke="none" fill="#111">HTTPS through a VPN</text>
+<rect x="20" y="481" width="212" height="109" rx="23"/>
+<text x="126" y="550.8" font-size="45" stroke="none" fill="#111">Phone</text>
+<path d="M237 535H298m-22 -19 22 19 -22 19"/>
+<rect x="311" y="481" width="185" height="109" rx="23"/>
+<text x="403.5" y="550.8" font-size="45" stroke="none" fill="#111">Café</text>
+<path d="M501 535H559m-22 -19 22 19 -22 19"/>
+<rect x="573" y="481" width="180" height="109" rx="23" fill="#111"/>
+<text x="663" y="550.8" font-size="45" stroke="none" fill="white">VPN</text>
+<path d="M757 535H815m-22 -19 22 19 -22 19"/>
+<rect x="828" y="481" width="231" height="109" rx="23"/>
+<text x="943.5" y="550.8" font-size="45" stroke="none" fill="#111">Railway</text>
+<path d="M125 618V662H662V618"/>
+<text x="394" y="740" font-size="46" stroke="none" fill="#111">Encrypted tunnel</text>
+</g>
+</svg>
